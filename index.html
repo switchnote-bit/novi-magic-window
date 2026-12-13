@@ -2,323 +2,514 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-  <title>NOVI — Magic Window to Deep Space</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>NOVI — Magic Window Sky Viewer</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: #04060d;
-      color: #eef3ff;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    :root {
+      --bg: #040711;
+      --panel: rgba(10, 16, 34, 0.88);
+      --border: rgba(138, 180, 248, 0.25);
+      --text: #eef4ff;
+      --muted: #9bb0d3;
+      --accent: #7be3f6;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
       overflow: hidden;
-      height: 100vh;
+      background: radial-gradient(circle at 50% 40%, #0b142e 0%, var(--bg) 75%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    canvas {
+      display: block;
       width: 100vw;
+      height: 100vh;
       touch-action: none;
+      cursor: grab;
     }
-    canvas { display: block; width: 100%; height: 100%; }
-    .hud {
+    canvas:active { cursor: grabbing; }
+
+    /* Top HUD */
+    .hud-top {
       position: fixed;
-      top: 14px;
-      left: 14px;
-      right: 14px;
+      top: 12px;
+      left: 12px;
+      right: 12px;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      pointer-events: none;
+      flex-direction: column;
+      gap: 8px;
       z-index: 10;
+      pointer-events: none;
     }
-    .brand {
-      background: rgba(10, 15, 30, 0.72);
-      border: 1px solid rgba(130, 170, 255, 0.25);
-      backdrop-filter: blur(8px);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      font-size: 13px;
-    }
-    .controls {
+    .hud-row {
       display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: 8px;
       pointer-events: auto;
     }
-    button {
-      background: rgba(16, 24, 48, 0.85);
-      color: #dce8ff;
-      border: 1px solid rgba(130, 170, 255, 0.35);
+    .brand-pill {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .search-wrap {
+      flex: 1;
+      display: flex;
+      gap: 6px;
+      max-width: 440px;
+      margin-left: auto;
+    }
+    select, button {
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
       border-radius: 999px;
       padding: 8px 12px;
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 13px;
+      outline: none;
+    }
+    select {
+      width: 100%;
+      min-width: 0;
+    }
+    button {
       cursor: pointer;
+      font-weight: 600;
+      white-space: nowrap;
     }
-    button.active {
-      background: #2b59c3;
-      border-color: #7aa8ff;
-      color: #fff;
+    button:active {
+      transform: scale(0.96);
+      border-color: var(--accent);
     }
-    .card {
+
+    /* Zoom & Sensor Controls */
+    .controls-side {
       position: fixed;
-      left: 14px;
-      right: 14px;
-      bottom: 16px;
-      max-width: 520px;
-      margin: 0 auto;
-      background: rgba(9, 13, 26, 0.92);
-      border: 1px solid rgba(130, 170, 255, 0.35);
-      backdrop-filter: blur(12px);
-      border-radius: 18px;
-      padding: 16px;
-      display: none;
-      z-index: 20;
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.65);
+      right: 12px;
+      bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 10;
     }
-    .card.open { display: block; }
+    .ctrl-btn {
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      border-radius: 50%;
+    }
+    .ctrl-btn.small-txt {
+      font-size: 11px;
+      letter-spacing: 0.03em;
+    }
+
+    /* Object Info Card */
+    .info-card {
+      position: fixed;
+      left: 12px;
+      right: 64px;
+      bottom: 20px;
+      max-width: 480px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      border-radius: 18px;
+      padding: 14px 16px;
+      z-index: 12;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      transition: transform 0.22s ease, opacity 0.22s ease;
+    }
+    .info-card.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(14px);
+    }
     .card-header {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
     }
-    .badge {
+    .card-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .card-cat {
+      display: inline-block;
+      margin-top: 3px;
       font-size: 11px;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      padding: 3px 8px;
+      color: var(--accent);
+    }
+    .close-btn {
+      padding: 4px 10px;
+      font-size: 12px;
       border-radius: 999px;
-      background: rgba(122, 168, 255, 0.18);
-      color: #9ec5ff;
-      font-weight: 700;
     }
-    .card h2 { font-size: 18px; margin-top: 4px; }
-    .grid {
+    .spec-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin: 10px 0;
+      grid-template-columns: 1fr;
+      gap: 6px;
+      font-size: 12.5px;
+      line-height: 1.4;
     }
-    .stat {
-      background: rgba(255, 255, 255, 0.04);
-      border-radius: 10px;
-      padding: 8px 10px;
+    .spec-item span {
+      color: var(--muted);
+      font-weight: 600;
     }
-    .stat label {
-      display: block;
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #8ea6d6;
-      margin-bottom: 3px;
+    .weird-box {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 12.5px;
+      line-height: 1.42;
+      color: #dbeafe;
     }
-    .stat span { font-size: 12px; font-weight: 600; line-height: 1.3; display: block; }
-    .fact {
-      font-size: 13px;
-      line-height: 1.45;
-      color: #d6e2ff;
-      background: rgba(122, 168, 255, 0.08);
-      border-left: 3px solid #7aa8ff;
-      padding: 8px 10px;
-      border-radius: 6px;
+    .status-toast {
+      position: fixed;
+      top: 62px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(10, 16, 34, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 11.5px;
+      color: var(--muted);
+      z-index: 9;
+      pointer-events: none;
     }
   </style>
 </head>
 <body>
-  <div class="hud">
-    <div class="brand">NOVI • DEEP SPACE</div>
-    <div class="controls">
-      <button id="sensorBtn">Tilt / Sensor</button>
-      <button id="driftBtn">Drift Sim</button>
-      <button id="resetBtn">Recenter</button>
+  <canvas id="skyCanvas"></canvas>
+
+  <div class="hud-top">
+    <div class="hud-row">
+      <div class="brand-pill">NOVI · SKY</div>
+      <div class="search-wrap">
+        <select id="jumpSelect" aria-label="Jump to space object">
+          <option value="">Jump to object...</option>
+        </select>
+        <button id="gyroBtn" type="button">AR Tilt</button>
+      </div>
     </div>
   </div>
 
-  <canvas id="sky"></canvas>
+  <div class="status-toast" id="statusToast">Drag sky to pan · Tap any glowing target</div>
 
-  <div class="card" id="infoCard">
+  <div class="controls-side">
+    <button class="ctrl-btn" id="zoomInBtn" title="Zoom In">+</button>
+    <button class="ctrl-btn" id="zoomOutBtn" title="Zoom Out">−</button>
+    <button class="ctrl-btn small-txt" id="resetBtn" title="Reset View">1x</button>
+  </div>
+
+  <div class="info-card hidden" id="infoCard">
     <div class="card-header">
       <div>
-        <span class="badge" id="objCategory">Category</span>
-        <h2 id="objName">Object Name</h2>
+        <h2 class="card-title" id="cardName">Object</h2>
+        <div class="card-cat" id="cardCategory">Category</div>
       </div>
-      <button id="closeCard">Close</button>
+      <button class="close-btn" id="closeCardBtn" type="button">✕</button>
     </div>
-    <div class="grid">
-      <div class="stat"><label>Light-Speed Travel</label><span id="objLight">—</span></div>
-      <div class="stat"><label>Temperature Gauge</label><span id="objTemp">—</span></div>
-      <div class="stat"><label>Rotation / Orbit</label><span id="objRot">—</span></div>
-      <div class="stat"><label>Size Comparison</label><span id="objSize">—</span></div>
+    <div class="spec-grid">
+      <div class="spec-item"><span>Light-Speed Distance:</span> <strong id="cardDist"></strong></div>
+      <div class="spec-item"><span>Temperature:</span> <span id="cardTemp"></span></div>
+      <div class="spec-item"><span>Rotation / Orbit:</span> <span id="cardOrbit"></span></div>
+      <div class="spec-item"><span>Scale:</span> <span id="cardSize"></span></div>
     </div>
-    <div class="fact" id="objFact">Tap any labeled celestial body to inspect it.</div>
+    <div class="weird-box" id="cardFact"></div>
   </div>
 
   <script>
-    const canvas = document.getElementById("sky");
+    const canvas = document.getElementById("skyCanvas");
     const ctx = canvas.getContext("2d");
-    let w, h;
-    let yaw = 65, pitch = 10, zoom = 1;
-    let dragging = false, lastX = 0, lastY = 0;
-    let driftSim = false, sensorActive = false;
-    let spaceObjects = [];
-    let screenTargets = [];
+    const jumpSelect = document.getElementById("jumpSelect");
+    const infoCard = document.getElementById("infoCard");
+    const statusToast = document.getElementById("statusToast");
 
-    const bgStars = Array.from({ length: 420 }, () => ({
+    let width = 0, height = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let spaceObjects = [];
+    let selectedId = null;
+
+    // Camera state: RA (0..360 deg), Dec (-85..85 deg), Zoom (0.6..3.2)
+    let viewRA = 140;
+    let viewDec = 10;
+    let targetRA = 140;
+    let targetDec = 10;
+    let zoom = 1.0;
+    let targetZoom = 1.0;
+
+    // Background procedural starfield
+    const bgStars = Array.from({ length: 260 }, () => ({
       ra: Math.random() * 360,
-      dec: (Math.random() - 0.5) * 160,
-      size: Math.random() * 1.8 + 0.4,
-      alpha: Math.random() * 0.7 + 0.3
+      dec: (Math.random() * 170) - 85,
+      r: Math.random() * 1.4 + 0.3,
+      a: Math.random() * 0.65 + 0.2
     }));
 
     function resize() {
-      w = canvas.width = window.innerWidth * devicePixelRatio;
-      h = canvas.height = window.innerHeight * devicePixelRatio;
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
     window.addEventListener("resize", resize);
     resize();
 
-    fetch("./data/spaceObjects.json")
-      .then(r => r.json())
-      .then(data => { spaceObjects = data; })
-      .catch(err => console.error("Could not load spaceObjects.json:", err));
+    function wrapRA(ra) {
+      return ((ra % 360) + 360) % 360;
+    }
+
+    function shortestDeltaRA(fromRA, toRA) {
+      let diff = wrapRA(toRA) - wrapRA(fromRA);
+      if (diff > 180) diff -= 360;
+      if (diff < -180) diff += 360;
+      return diff;
+    }
 
     function project(ra, dec) {
-      let dRa = ((ra - yaw + 540) % 360) - 180;
-      let dDec = dec - pitch;
-      if (Math.abs(dRa) > 95) return null;
-      const scale = (Math.min(w, h) / 95) * zoom;
+      const scale = (Math.min(width, height) / 95) * zoom;
+      const dRA = shortestDeltaRA(viewRA, ra);
+      const dDec = dec - viewDec;
       return {
-        x: w / 2 + dRa * scale,
-        y: h / 2 - dDec * scale
+        x: width / 2 + dRA * scale,
+        y: height / 2 - dDec * scale
       };
     }
 
-    function drawMilkyWay() {
-      ctx.save();
-      ctx.translate(w / 2, h / 2);
-      ctx.rotate(-0.45);
-      const grad = ctx.createLinearGradient(0, -h * 0.22, 0, h * 0.22);
-      grad.addColorStop(0, "rgba(25, 40, 85, 0)");
-      grad.addColorStop(0.5, "rgba(88, 122, 210, 0.16)");
-      grad.addColorStop(1, "rgba(25, 40, 85, 0)");
-      ctx.fillStyle = grad;
-      ctx.fillRect(-w * 1.5, -h * 0.25, w * 3, h * 0.5);
-      ctx.restore();
+    async function loadCatalog() {
+      try {
+        const res = await fetch("./data/spaceObjects.json");
+        if (!res.ok) throw new Error("Could not load catalog");
+        spaceObjects = await res.json();
+        populateDropdown();
+        statusToast.textContent = `${spaceObjects.length} celestial targets loaded · Drag or jump`;
+      } catch (err) {
+        statusToast.textContent = "Catalog waiting for web host (GitHub Pages)";
+        console.error(err);
+      }
     }
 
-    function render() {
-      if (driftSim) {
-        yaw = (yaw + 0.06) % 360;
-        pitch = Math.sin(Date.now() * 0.0005) * 16;
+    function populateDropdown() {
+      const sorted = [...spaceObjects].sort((a, b) => a.name.localeCompare(b.name));
+      sorted.forEach(obj => {
+        const opt = document.createElement("option");
+        opt.value = obj.id;
+        opt.textContent = `${obj.name} (${obj.category})`;
+        jumpSelect.appendChild(opt);
+      });
+    }
+
+    function focusObject(obj) {
+      selectedId = obj.id;
+      targetRA = obj.ra;
+      targetDec = obj.dec;
+      if (targetZoom < 1.25) targetZoom = 1.45;
+      jumpSelect.value = obj.id;
+
+      document.getElementById("cardName").textContent = obj.name;
+      document.getElementById("cardCategory").textContent = obj.category;
+      document.getElementById("cardDist").textContent = obj.distanceLightTime;
+      document.getElementById("cardTemp").textContent = obj.temperature;
+      document.getElementById("cardOrbit").textContent = obj.rotationOrOrbit;
+      document.getElementById("cardSize").textContent = obj.sizeComparison;
+      document.getElementById("cardFact").textContent = obj.weirdFact;
+      infoCard.classList.remove("hidden");
+    }
+
+    jumpSelect.addEventListener("change", (e) => {
+      const found = spaceObjects.find(o => o.id === e.target.value);
+      if (found) focusObject(found);
+    });
+
+    document.getElementById("closeCardBtn").addEventListener("click", () => {
+      infoCard.classList.add("hidden");
+      selectedId = null;
+    });
+
+    document.getElementById("zoomInBtn").addEventListener("click", () => {
+      targetZoom = Math.min(3.2, targetZoom + 0.35);
+    });
+    document.getElementById("zoomOutBtn").addEventListener("click", () => {
+      targetZoom = Math.max(0.6, targetZoom - 0.35);
+    });
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      targetZoom = 1.0;
+    });
+
+    // Touch / Mouse Drag Panning + Tap Detection
+    let isDragging = false;
+    let dragMoved = false;
+    let lastX = 0, lastY = 0;
+
+    canvas.addEventListener("pointerdown", (e) => {
+      isDragging = true;
+      dragMoved = false;
+      lastX = e.clientX;
+      lastY = e.clientY;
+    });
+
+    window.addEventListener("pointermove", (e) => {
+      if (!isDragging) return;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      if (Math.abs(dx) > 4 || Math.abs(dy) > 4) dragMoved = true;
+      lastX = e.clientX;
+      lastY = e.clientY;
+
+      const scale = (Math.min(width, height) / 95) * zoom;
+      targetRA = wrapRA(targetRA - dx / scale);
+      targetDec = Math.max(-85, Math.min(85, targetDec + dy / scale));
+      viewRA = targetRA;
+      viewDec = targetDec;
+    });
+
+    window.addEventListener("pointerup", (e) => {
+      if (!isDragging) return;
+      isDragging = false;
+      if (!dragMoved) {
+        handleTap(e.clientX, e.clientY);
+      }
+    });
+
+    function handleTap(tapX, tapY) {
+      let closest = null;
+      let minDist = 34;
+      for (const obj of spaceObjects) {
+        const pos = project(obj.ra, obj.dec);
+        const d = Math.hypot(pos.x - tapX, pos.y - tapY);
+        if (d < minDist) {
+          minDist = d;
+          closest = obj;
+        }
+      }
+      if (closest) focusObject(closest);
+    }
+
+    // Optional Mobile Gyroscope AR Tilt
+    let gyroEnabled = false;
+    const gyroBtn = document.getElementById("gyroBtn");
+    gyroBtn.addEventListener("click", async () => {
+      if (gyroEnabled) {
+        gyroEnabled = false;
+        gyroBtn.textContent = "AR Tilt";
+        statusToast.textContent = "Touch-drag mode active";
+        return;
+      }
+      if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") {
+        try {
+          const perm = await DeviceOrientationEvent.requestPermission();
+          if (perm !== "granted") return;
+        } catch { return; }
+      }
+      gyroEnabled = true;
+      gyroBtn.textContent = "AR On";
+      statusToast.textContent = "Tilt phone to look around the sky";
+    });
+
+    window.addEventListener("deviceorientation", (e) => {
+      if (!gyroEnabled || e.alpha === null || e.beta === null) return;
+      targetRA = wrapRA(360 - e.alpha);
+      targetDec = Math.max(-85, Math.min(85, e.beta - 45));
+    });
+
+    function render(time) {
+      // Smooth camera glide
+      const dRA = shortestDeltaRA(viewRA, targetRA);
+      viewRA = wrapRA(viewRA + dRA * 0.12);
+      viewDec += (targetDec - viewDec) * 0.12;
+      zoom += (targetZoom - zoom) * 0.14;
+
+      ctx.clearRect(0, 0, width, height);
+
+      // Subtle coordinate grid
+      ctx.strokeStyle = "rgba(138, 180, 248, 0.06)";
+      ctx.lineWidth = 1;
+      for (let dec = -60; dec <= 60; dec += 30) {
+        const p = project(viewRA, dec);
+        ctx.beginPath();
+        ctx.moveTo(0, p.y);
+        ctx.lineTo(width, p.y);
+        ctx.stroke();
       }
 
-      ctx.fillStyle = "#04060d";
-      ctx.fillRect(0, 0, w, h);
-      drawMilkyWay();
-
+      // Background stars
       for (const s of bgStars) {
         const p = project(s.ra, s.dec);
-        if (!p) continue;
-        ctx.fillStyle = `rgba(220, 232, 255, ${s.alpha})`;
+        if (p.x < -10 || p.x > width + 10 || p.y < -10 || p.y > height + 10) continue;
+        ctx.fillStyle = `rgba(225, 238, 255, ${s.a})`;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, s.size * devicePixelRatio, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, s.r, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      screenTargets = [];
+      // Catalog objects
+      const pulse = 0.5 + 0.5 * Math.sin(time * 0.004);
       for (const obj of spaceObjects) {
         const p = project(obj.ra, obj.dec);
-        if (!p) continue;
-        const r = 10 * devicePixelRatio;
+        if (p.x < -60 || p.x > width + 60 || p.y < -60 || p.y > height + 60) continue;
 
-        const glow = ctx.createRadialGradient(p.x, p.y, 1, p.x, p.y, r * 2.6);
-        glow.addColorStop(0, obj.color || "#9ec5ff");
-        glow.addColorStop(1, "rgba(0,0,0,0)");
-        ctx.fillStyle = glow;
+        const isSel = obj.id === selectedId;
+        const baseR = isSel ? 9 : 6;
+        const color = obj.color || "#7be3f6";
+
+        // Outer glow
+        const grad = ctx.createRadialGradient(p.x, p.y, 1, p.x, p.y, baseR * 3.2);
+        grad.addColorStop(0, color);
+        grad.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = grad;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, r * 2.6, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, baseR * 3.2, 0, Math.PI * 2);
         ctx.fill();
 
+        // Selection ring
+        if (isSel) {
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, baseR + 5 + pulse * 3, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        // Core dot
         ctx.fillStyle = "#ffffff";
         ctx.beginPath();
-        ctx.arc(p.x, p.y, 3.2 * devicePixelRatio, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, baseR * 0.55, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.font = `${12 * devicePixelRatio}px sans-serif`;
-        ctx.fillStyle = "#dce8ff";
-        ctx.fillText(obj.name, p.x + 12 * devicePixelRatio, p.y + 4 * devicePixelRatio);
-
-        screenTargets.push({ x: p.x, y: p.y, radius: 28 * devicePixelRatio, obj });
+        // Label
+        ctx.font = isSel ? "700 13px sans-serif" : "600 11.5px sans-serif";
+        ctx.fillStyle = isSel ? "#ffffff" : "rgba(238, 244, 255, 0.88)";
+        ctx.fillText(obj.name, p.x + baseR + 7, p.y + 4);
       }
 
       requestAnimationFrame(render);
     }
-    render();
 
-    function openCard(obj) {
-      document.getElementById("objCategory").textContent = obj.category;
-      document.getElementById("objName").textContent = obj.name;
-      document.getElementById("objLight").textContent = obj.distanceLightTime;
-      document.getElementById("objTemp").textContent = obj.temperature;
-      document.getElementById("objRot").textContent = obj.rotationOrOrbit;
-      document.getElementById("objSize").textContent = obj.sizeComparison;
-      document.getElementById("objFact").textContent = obj.weirdFact;
-      document.getElementById("infoCard").classList.add("open");
-    }
-
-    canvas.addEventListener("pointerdown", e => {
-      dragging = true;
-      lastX = e.clientX;
-      lastY = e.clientY;
-    });
-
-    canvas.addEventListener("pointermove", e => {
-      if (!dragging) return;
-      const dx = e.clientX - lastX;
-      const dy = e.clientY - lastY;
-      lastX = e.clientX;
-      lastY = e.clientY;
-      yaw = (yaw - dx * 0.18 + 360) % 360;
-      pitch = Math.max(-80, Math.min(80, pitch + dy * 0.18));
-    });
-
-    canvas.addEventListener("pointerup", e => {
-      dragging = false;
-      const tx = e.clientX * devicePixelRatio;
-      const ty = e.clientY * devicePixelRatio;
-      for (const t of screenTargets) {
-        if (Math.hypot(tx - t.x, ty - t.y) <= t.radius) {
-          openCard(t.obj);
-          break;
-        }
-      }
-    });
-
-    document.getElementById("closeCard").onclick = () =>
-      document.getElementById("infoCard").classList.remove("open");
-
-    document.getElementById("resetBtn").onclick = () => {
-      yaw = 65; pitch = 10; zoom = 1;
-    };
-
-    const driftBtn = document.getElementById("driftBtn");
-    driftBtn.onclick = () => {
-      driftSim = !driftSim;
-      driftBtn.classList.toggle("active", driftSim);
-    };
-
-    const sensorBtn = document.getElementById("sensorBtn");
-    sensorBtn.onclick = async () => {
-      if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") {
-        const res = await DeviceOrientationEvent.requestPermission();
-        if (res !== "granted") return;
-      }
-      sensorActive = !sensorActive;
-      sensorBtn.classList.toggle("active", sensorActive);
-      window.addEventListener("deviceorientation", ev => {
-        if (!sensorActive || ev.alpha === null) return;
-        yaw = (360 - ev.alpha) % 360;
-        pitch = Math.max(-80, Math.min(80, (ev.beta || 45) - 45));
-      });
-    };
+    loadCatalog();
+    requestAnimationFrame(render);
   </script>
 </body>
 </html>
