@@ -970,6 +970,19 @@ for (const s of bgStars) {
       requestAnimationFrame(render);
     }
 
+const enterSkyBtn = document.getElementById("enterSkyBtn");
+const splashScreen = document.getElementById("splashScreen");
+
+if (enterSkyBtn && splashScreen) {
+  enterSkyBtn.addEventListener("click", () => {
+    playNoviJingle();
+    splashScreen.classList.add("hidden");
+    setTimeout(() => {
+      splashScreen.style.display = "none";
+    }, 850);
+  });
+}
+    
     loadCatalog();
     requestAnimationFrame(render);
 
@@ -1000,18 +1013,7 @@ for (const s of bgStars) {
   });
 }
 
-const enterSkyBtn = document.getElementById("enterSkyBtn");
-const splashScreen = document.getElementById("splashScreen");
 
-if (enterSkyBtn && splashScreen) {
-  enterSkyBtn.addEventListener("click", () => {
-    playNoviJingle();
-    splashScreen.classList.add("hidden");
-    setTimeout(() => {
-      splashScreen.style.display = "none";
-    }, 850);
-  });
-}
   </script>
 </body>
 </html>
