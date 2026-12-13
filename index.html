@@ -335,6 +335,9 @@
     let zoom = 1.0;
     let targetZoom = 1.0;
 
+    let zoom = 1.0;
+    let targetZoom = 1.0;
+
     const bgStars = Array.from({ length: 260 }, () => ({
       ra: Math.random() * 360,
       dec: (Math.random() * 170) - 85,
@@ -719,6 +722,91 @@
 
       ctx.clearRect(0, 0, width, height);
 
+      
+// 1. 360° Milky Way core, outer glow, and dark dust lane
+ctx.save();
+for (let deg = 0; deg < 360; deg += 8) {
+  const rad = (deg * Math.PI) / 180;
+  const beltRA = wrapRA(275 + deg);
+  const beltDec = Math.sin(rad - 0.6) * 42;
+  const p = project(beltRA, beltDec);
+  if (p.x < -220 || p.x > width + 220 || p.y < -220 || p.y > height + 220) continue;
+
+  // Slightly brighter core around RA ~266-310
+  const coreBoost = 0.75 + 0.45 * Math.cos(((deg - 20) * Math.PI) / 180);
+
+  // Outer galactic haze
+  const outerR = 175 * zoom;
+  const outerGrad = ctx.createRadialGradient(p.x, p.y, 6, p.x, p.y, outerR);
+  outerGrad.addColorStop(0, `rgba(175, 205, 255, ${0.075 * coreBoost})`);
+  outerGrad.addColorStop(0.55, `rgba(110, 155, 235, ${0.035 * coreBoost})`);
+  outerGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
+  ctx.fillStyle = outerGrad;
+  ctx.beginPath();
+  ctx.arc(p.x, p.y, outerR, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Bright star-cloud core
+  const coreR = 72 * zoom;
+  const coreGrad = ctx.createRadialGradient(p.x, p.y, 2, p.x, p.y, coreR);
+  coreGrad.addColorStop(0, `rgba(255, 248, 232, ${0.11 * coreBoost})`);
+  coreGrad.addColorStop(0.6, `rgba(215, 228, 255, ${0.045 * coreBoost})`);
+  coreGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
+  ctx.fillStyle = coreGrad;
+  ctx.beginPath();
+  ctx.arc(p.x, p.y, coreR, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Offset dark dust rift along the band
+  const dustOffset = Math.sin(deg * 0.08) * 18 * zoom;
+  const dustR = 46 * zoom;
+  const dustGrad = ctx.createRadialGradient(
+    p.x,
+    p.y + dustOffset,
+    1,
+    p.x,
+    p.y + dustOffset,
+    dustR
+  );
+  dustGrad.addColorStop(0, "rgba(4, 7, 17, 0.36)");
+  dustGrad.addColorStop(0.65, "rgba(6, 10, 22, 0.14)");
+  dustGrad.addColorStop(1, "rgba(4, 7, 17, 0)");
+  ctx.fillStyle = dustGrad;
+  ctx.beginPath();
+  ctx.arc(p.x, p.y + dustOffset, dustR, 0, Math.PI * 2);
+  ctx.fill();
+}
+ctx.restore();
+
+// 2. Subtle 360° RA & Dec grid lines
+ctx.strokeStyle = "rgba(138, 180, 248, 0.06)";
+ctx.lineWidth = 1;
+for (let dec = -60; dec <= 60; dec += 30) {
+  const p = project(viewRA, dec);
+  ctx.beginPath();
+  ctx.moveTo(0, p.y);
+  ctx.lineTo(width, p.y);
+  ctx.stroke();
+}
+for (let ra = 0; ra < 360; ra += 30) {
+  const p = project(ra, viewDec);
+  ctx.beginPath();
+  ctx.moveTo(p.x, 0);
+  ctx.lineTo(p.x, height);
+  ctx.stroke();
+}
+
+// 3. Twinkling 360° starfield
+for (const s of bgStars) {
+  const p = project(s.ra, s.dec);
+  if (p.x < -12 || p.x > width + 12 || p.y < -12 || p.y > height + 12) continue;
+  const twinkle = 0.75 + 0.25 * Math.sin(time * s.speed + s.phase);
+  const alpha = Math.max(0.05, Math.min(0.95, s.a * twinkle));
+  ctx.fillStyle = `rgba(${s.tint}, ${alpha})`;
+  ctx.beginPath();
+  ctx.arc(p.x, p.y, s.r, 0, Math.PI * 2);
+  ctx.fill();
+}
       // Subtle coordinate grid
       ctx.strokeStyle = "rgba(138, 180, 248, 0.06)";
       ctx.lineWidth = 1;
