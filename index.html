@@ -7,11 +7,12 @@
   <style>
     :root {
       --bg: #040711;
-      --panel: rgba(10, 16, 34, 0.88);
+      --panel: rgba(10, 16, 34, 0.9);
       --border: rgba(138, 180, 248, 0.25);
       --text: #eef4ff;
       --muted: #9bb0d3;
       --accent: #7be3f6;
+      --fav: #ffd166;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
@@ -68,7 +69,7 @@
       flex: 1;
       display: flex;
       gap: 6px;
-      max-width: 440px;
+      max-width: 460px;
       margin-left: auto;
     }
     select, button {
@@ -93,6 +94,46 @@
     button:active {
       transform: scale(0.96);
       border-color: var(--accent);
+    }
+
+    /* Category Filter Chips */
+    .chips-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      pointer-events: auto;
+      scrollbar-width: none;
+    }
+    .chips-bar::-webkit-scrollbar { display: none; }
+    .chip {
+      padding: 6px 12px;
+      font-size: 12px;
+      border-radius: 999px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .chip.active {
+      color: #051024;
+      background: var(--accent);
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Tour Bar (Prev / Next) */
+    .tour-bar {
+      position: fixed;
+      left: 12px;
+      top: 98px;
+      display: flex;
+      gap: 6px;
+      z-index: 10;
+    }
+    .tour-btn {
+      padding: 6px 11px;
+      font-size: 12px;
     }
 
     /* Zoom & Sensor Controls */
@@ -161,10 +202,23 @@
       letter-spacing: 0.08em;
       color: var(--accent);
     }
+    .card-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .fav-btn {
+      padding: 4px 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .fav-btn.active {
+      color: var(--fav);
+      border-color: var(--fav);
+    }
     .close-btn {
       padding: 4px 10px;
       font-size: 12px;
-      border-radius: 999px;
     }
     .spec-grid {
       display: grid;
@@ -187,14 +241,13 @@
     }
     .status-toast {
       position: fixed;
-      top: 62px;
-      left: 50%;
-      transform: translateX(-50%);
+      top: 98px;
+      right: 12px;
       background: rgba(10, 16, 34, 0.9);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 5px 12px;
-      font-size: 11.5px;
+      padding: 5px 11px;
+      font-size: 11px;
       color: var(--muted);
       z-index: 9;
       pointer-events: none;
@@ -214,9 +267,22 @@
         <button id="gyroBtn" type="button">AR Tilt</button>
       </div>
     </div>
+
+    <div class="chips-bar" id="chipsBar">
+      <button class="chip active" data-filter="all" type="button">All</button>
+      <button class="chip" data-filter="favorites" type="button">★ Saved</button>
+      <button class="chip" data-filter="worlds" type="button">Planets & Moons</button>
+      <button class="chip" data-filter="stars" type="button">Stars & Clusters</button>
+      <button class="chip" data-filter="deep" type="button">Nebulae & Deep Space</button>
+    </div>
   </div>
 
-  <div class="status-toast" id="statusToast">Drag sky to pan · Tap any glowing target</div>
+  <div class="tour-bar">
+    <button class="tour-btn" id="prevBtn" type="button">◀ Prev</button>
+    <button class="tour-btn" id="nextBtn" type="button">Next ▶</button>
+  </div>
+
+  <div class="status-toast" id="statusToast">Loading catalog...</div>
 
   <div class="controls-side">
     <button class="ctrl-btn" id="zoomInBtn" title="Zoom In">+</button>
@@ -230,7 +296,10 @@
         <h2 class="card-title" id="cardName">Object</h2>
         <div class="card-cat" id="cardCategory">Category</div>
       </div>
-      <button class="close-btn" id="closeCardBtn" type="button">✕</button>
+      <div class="card-actions">
+        <button class="fav-btn" id="favBtn" type="button" title="Save favorite">☆ Save</button>
+        <button class="close-btn" id="closeCardBtn" type="button">✕</button>
+      </div>
     </div>
     <div class="spec-grid">
       <div class="spec-item"><span>Light-Speed Distance:</span> <strong id="cardDist"></strong></div>
@@ -247,12 +316,16 @@
     const jumpSelect = document.getElementById("jumpSelect");
     const infoCard = document.getElementById("infoCard");
     const statusToast = document.getElementById("statusToast");
+    const favBtn = document.getElementById("favBtn");
+
+    const STORAGE_KEY = "novi_favorites_v1";
+    let favorites = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
 
     let width = 0, height = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
     let spaceObjects = [];
+    let activeFilter = "all";
     let selectedId = null;
 
-    // Camera state: RA (0..360 deg), Dec (-85..85 deg), Zoom (0.6..3.2)
     let viewRA = 140;
     let viewDec = 10;
     let targetRA = 140;
@@ -260,7 +333,6 @@
     let zoom = 1.0;
     let targetZoom = 1.0;
 
-    // Background procedural starfield
     const bgStars = Array.from({ length: 260 }, () => ({
       ra: Math.random() * 360,
       dec: (Math.random() * 170) - 85,
@@ -277,6 +349,37 @@
     }
     window.addEventListener("resize", resize);
     resize();
+
+    function saveFavorites() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...favorites]));
+    }
+
+    function matchesFilter(obj) {
+      const cat = (obj.category || "").toLowerCase();
+      if (activeFilter === "all") return true;
+      if (activeFilter === "favorites") return favorites.has(obj.id);
+      if (activeFilter === "worlds") {
+        return cat.includes("planet") || cat.includes("moon");
+      }
+      if (activeFilter === "stars") {
+        return cat.includes("star") || cat.includes("cluster") || cat.includes("pulsar");
+      }
+      if (activeFilter === "deep") {
+        return cat.includes("galaxy") || cat.includes("nebula") || cat.includes("black hole") || cat.includes("interstellar");
+      }
+      return true;
+    }
+
+    function getFilteredObjects() {
+      return spaceObjects.filter(matchesFilter);
+    }
+
+    function getMarkerStyle(category) {
+      const cat = (category || "").toLowerCase();
+      if (cat.includes("planet") || cat.includes("moon")) return "world";
+      if (cat.includes("star") || cat.includes("cluster") || cat.includes("pulsar")) return "star";
+      return "deep";
+    }
 
     function wrapRA(ra) {
       return ((ra % 360) + 360) % 360;
@@ -304,30 +407,47 @@
         const res = await fetch("./data/spaceObjects.json");
         if (!res.ok) throw new Error("Could not load catalog");
         spaceObjects = await res.json();
-        populateDropdown();
-        statusToast.textContent = `${spaceObjects.length} celestial targets loaded · Drag or jump`;
+        refreshUI();
+        statusToast.textContent = `${spaceObjects.length} objects ready`;
       } catch (err) {
-        statusToast.textContent = "Catalog waiting for web host (GitHub Pages)";
+        statusToast.textContent = "Waiting for hosted catalog";
         console.error(err);
       }
     }
 
     function populateDropdown() {
-      const sorted = [...spaceObjects].sort((a, b) => a.name.localeCompare(b.name));
-      sorted.forEach(obj => {
+      const filtered = getFilteredObjects().sort((a, b) => a.name.localeCompare(b.name));
+      jumpSelect.innerHTML = `<option value="">Jump (${filtered.length})...</option>`;
+      filtered.forEach(obj => {
         const opt = document.createElement("option");
         opt.value = obj.id;
-        opt.textContent = `${obj.name} (${obj.category})`;
+        const starPrefix = favorites.has(obj.id) ? "★ " : "";
+        opt.textContent = `${starPrefix}${obj.name}`;
         jumpSelect.appendChild(opt);
       });
+      if (selectedId && filtered.some(o => o.id === selectedId)) {
+        jumpSelect.value = selectedId;
+      }
+    }
+
+    function updateFavButton() {
+      if (!selectedId) return;
+      const isFav = favorites.has(selectedId);
+      favBtn.classList.toggle("active", isFav);
+      favBtn.textContent = isFav ? "★ Saved" : "☆ Save";
+    }
+
+    function refreshUI() {
+      populateDropdown();
+      updateFavButton();
     }
 
     function focusObject(obj) {
+      if (!obj) return;
       selectedId = obj.id;
       targetRA = obj.ra;
       targetDec = obj.dec;
       if (targetZoom < 1.25) targetZoom = 1.45;
-      jumpSelect.value = obj.id;
 
       document.getElementById("cardName").textContent = obj.name;
       document.getElementById("cardCategory").textContent = obj.category;
@@ -336,8 +456,50 @@
       document.getElementById("cardOrbit").textContent = obj.rotationOrOrbit;
       document.getElementById("cardSize").textContent = obj.sizeComparison;
       document.getElementById("cardFact").textContent = obj.weirdFact;
+      updateFavButton();
+      populateDropdown();
       infoCard.classList.remove("hidden");
     }
+
+    function stepTarget(direction) {
+      const list = getFilteredObjects();
+      if (!list.length) return;
+      const idx = list.findIndex(o => o.id === selectedId);
+      let nextIdx = 0;
+      if (idx === -1) {
+        nextIdx = direction >= 0 ? 0 : list.length - 1;
+      } else {
+        nextIdx = (idx + direction + list.length) % list.length;
+      }
+      focusObject(list[nextIdx]);
+    }
+
+    document.getElementById("prevBtn").addEventListener("click", () => stepTarget(-1));
+    document.getElementById("nextBtn").addEventListener("click", () => stepTarget(1));
+
+    document.getElementById("chipsBar").addEventListener("click", (e) => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      activeFilter = btn.dataset.filter;
+      populateDropdown();
+      const filtered = getFilteredObjects();
+      statusToast.textContent = filtered.length
+        ? `Showing ${filtered.length} in ${btn.textContent.trim()}`
+        : `No objects in ${btn.textContent.trim()} yet`;
+    });
+
+    favBtn.addEventListener("click", () => {
+      if (!selectedId) return;
+      if (favorites.has(selectedId)) {
+        favorites.delete(selectedId);
+      } else {
+        favorites.add(selectedId);
+      }
+      saveFavorites();
+      refreshUI();
+    });
 
     jumpSelect.addEventListener("change", (e) => {
       const found = spaceObjects.find(o => o.id === e.target.value);
@@ -347,6 +509,7 @@
     document.getElementById("closeCardBtn").addEventListener("click", () => {
       infoCard.classList.add("hidden");
       selectedId = null;
+      jumpSelect.value = "";
     });
 
     document.getElementById("zoomInBtn").addEventListener("click", () => {
@@ -395,9 +558,10 @@
     });
 
     function handleTap(tapX, tapY) {
+      const visibleObjs = getFilteredObjects();
       let closest = null;
-      let minDist = 34;
-      for (const obj of spaceObjects) {
+      let minDist = 36;
+      for (const obj of visibleObjs) {
         const pos = project(obj.ra, obj.dec);
         const d = Math.hypot(pos.x - tapX, pos.y - tapY);
         if (d < minDist) {
@@ -435,8 +599,97 @@
       targetDec = Math.max(-85, Math.min(85, e.beta - 45));
     });
 
+    function drawMarker(obj, p, isSel, pulse) {
+      const style = getMarkerStyle(obj.category);
+      const color = obj.color || "#7be3f6";
+      const r = isSel ? 9 : 6.5;
+
+      if (style === "deep") {
+        // Soft nebula / deep-space halo
+        const halo = ctx.createRadialGradient(p.x, p.y, 1, p.x, p.y, r * 3.8);
+        halo.addColorStop(0, color);
+        halo.addColorStop(0.55, "rgba(138, 180, 248, 0.22)");
+        halo.addColorStop(1, "rgba(0, 0, 0, 0)");
+        ctx.fillStyle = halo;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, r * 3.8, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, r * 1.35, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, r * 0.42, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (style === "star") {
+        // Crisp 4-point star flare
+        const glow = ctx.createRadialGradient(p.x, p.y, 1, p.x, p.y, r * 3.2);
+        glow.addColorStop(0, color);
+        glow.addColorStop(1, "rgba(0, 0, 0, 0)");
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, r * 3.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        const ray = r * 2.1;
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(p.x - ray, p.y);
+        ctx.lineTo(p.x + ray, p.y);
+        ctx.moveTo(p.x, p.y - ray);
+        ctx.lineTo(p.x, p.y + ray);
+        ctx.stroke();
+
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, r * 0.55, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        // Planetary / moon disc with subtle tilted ring accent
+        const glow = ctx.createRadialGradient(p.x, p.y, 1, p.x, p.y, r * 2.8);
+        glow.addColorStop(0, color);
+        glow.addColorStop(1, "rgba(0, 0, 0, 0)");
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, r * 2.8, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, r * 0.85, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(-0.35);
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.55)";
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, r * 1.55, r * 0.45, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      if (isSel) {
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, r + 6 + pulse * 3, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      const starTag = favorites.has(obj.id) ? "★ " : "";
+      ctx.font = isSel ? "700 13px sans-serif" : "600 11.5px sans-serif";
+      ctx.fillStyle = isSel ? "#ffffff" : "rgba(238, 244, 255, 0.9)";
+      ctx.fillText(`${starTag}${obj.name}`, p.x + r + 8, p.y + 4);
+    }
+
     function render(time) {
-      // Smooth camera glide
       const dRA = shortestDeltaRA(viewRA, targetRA);
       viewRA = wrapRA(viewRA + dRA * 0.12);
       viewDec += (targetDec - viewDec) * 0.12;
@@ -465,44 +718,12 @@
         ctx.fill();
       }
 
-      // Catalog objects
+      const visibleObjs = getFilteredObjects();
       const pulse = 0.5 + 0.5 * Math.sin(time * 0.004);
-      for (const obj of spaceObjects) {
+      for (const obj of visibleObjs) {
         const p = project(obj.ra, obj.dec);
-        if (p.x < -60 || p.x > width + 60 || p.y < -60 || p.y > height + 60) continue;
-
-        const isSel = obj.id === selectedId;
-        const baseR = isSel ? 9 : 6;
-        const color = obj.color || "#7be3f6";
-
-        // Outer glow
-        const grad = ctx.createRadialGradient(p.x, p.y, 1, p.x, p.y, baseR * 3.2);
-        grad.addColorStop(0, color);
-        grad.addColorStop(1, "rgba(0,0,0,0)");
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, baseR * 3.2, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Selection ring
-        if (isSel) {
-          ctx.strokeStyle = "#ffffff";
-          ctx.lineWidth = 1.5;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, baseR + 5 + pulse * 3, 0, Math.PI * 2);
-          ctx.stroke();
-        }
-
-        // Core dot
-        ctx.fillStyle = "#ffffff";
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, baseR * 0.55, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Label
-        ctx.font = isSel ? "700 13px sans-serif" : "600 11.5px sans-serif";
-        ctx.fillStyle = isSel ? "#ffffff" : "rgba(238, 244, 255, 0.88)";
-        ctx.fillText(obj.name, p.x + baseR + 7, p.y + 4);
+        if (p.x < -70 || p.x > width + 70 || p.y < -70 || p.y > height + 70) continue;
+        drawMarker(obj, p, obj.id === selectedId, pulse);
       }
 
       requestAnimationFrame(render);
