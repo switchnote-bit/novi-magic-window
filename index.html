@@ -807,27 +807,6 @@ for (const s of bgStars) {
   ctx.arc(p.x, p.y, s.r, 0, Math.PI * 2);
   ctx.fill();
 }
-      // Subtle coordinate grid
-      ctx.strokeStyle = "rgba(138, 180, 248, 0.06)";
-      ctx.lineWidth = 1;
-      for (let dec = -60; dec <= 60; dec += 30) {
-        const p = project(viewRA, dec);
-        ctx.beginPath();
-        ctx.moveTo(0, p.y);
-        ctx.lineTo(width, p.y);
-        ctx.stroke();
-      }
-
-      // Background stars
-      for (const s of bgStars) {
-        const p = project(s.ra, s.dec);
-        if (p.x < -10 || p.x > width + 10 || p.y < -10 || p.y > height + 10) continue;
-        ctx.fillStyle = `rgba(225, 238, 255, ${s.a})`;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, s.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
       const visibleObjs = getFilteredObjects();
       const pulse = 0.5 + 0.5 * Math.sin(time * 0.004);
       for (const obj of visibleObjs) {
