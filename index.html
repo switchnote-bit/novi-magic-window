@@ -252,6 +252,137 @@
       z-index: 9;
       pointer-events: none;
     }
+
+    .splash-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center, #0e1836 0%, #050814 75%, #02040a 100%);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.splash-overlay.hidden {
+  opacity: 0;
+  transform: scale(1.06);
+  pointer-events: none;
+}
+
+.splash-content {
+  text-align: center;
+  padding: 24px;
+  animation: splashFadeUp 0.9s ease-out both;
+}
+
+.orbit-logo {
+  position: relative;
+  width: 110px;
+  height: 110px;
+  margin: 0 auto 22px;
+}
+
+.logo-core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 22px;
+  height: 22px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, #7dd3fc 55%, #2563eb 100%);
+  box-shadow: 0 0 22px #60a5fa, 0 0 44px rgba(96, 165, 250, 0.45);
+}
+
+.orbit-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(147, 197, 253, 0.35);
+}
+
+.ring-inner {
+  inset: 18px;
+  border-color: rgba(125, 211, 252, 0.55);
+  border-top-color: #ffffff;
+  animation: spinOrbit 4.5s linear infinite;
+}
+
+.ring-outer {
+  border-left-color: #93c5fd;
+  animation: spinOrbitReverse 9s linear infinite;
+}
+
+.orbit-planet {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin: -4px;
+  border-radius: 50%;
+  background: #fde68a;
+  box-shadow: 0 0 10px #fcd34d;
+  animation: planetOrbit 4.5s linear infinite;
+}
+
+.splash-title {
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: 0.24em;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.splash-title span {
+  color: #38bdf8;
+}
+
+.splash-sub {
+  margin: 8px 0 26px;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: #94a3b8;
+}
+
+.splash-btn {
+  padding: 12px 30px;
+  border-radius: 999px;
+  border: 1px solid rgba(125, 211, 252, 0.5);
+  background: rgba(56, 189, 248, 0.16);
+  color: #e0f2fe;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.25);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.splash-btn:active {
+  transform: scale(0.96);
+  background: rgba(56, 189, 248, 0.3);
+}
+
+@keyframes spinOrbit {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spinOrbitReverse {
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes planetOrbit {
+  from { transform: rotate(0deg) translateX(37px); }
+  to   { transform: rotate(360deg) translateX(37px); }
+}
+
+@keyframes splashFadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
   </style>
 </head>
 <body>
