@@ -330,6 +330,8 @@
     let viewDec = 10;
     let targetRA = 140;
     let targetDec = 10;
+    let velRA = 0;
+    let velDec = 0;
     let zoom = 1.0;
     let targetZoom = 1.0;
 
@@ -445,6 +447,8 @@
     function focusObject(obj) {
       if (!obj) return;
       selectedId = obj.id;
+      velRA = 0;
+      velDec = 0;
       targetRA = obj.ra;
       targetDec = obj.dec;
       if (targetZoom < 1.25) targetZoom = 1.45;
@@ -522,7 +526,7 @@
       targetZoom = 1.0;
     });
 
-    // Touch / Mouse Drag Panning + Tap Detection
+    // Touch / Mouse Drag Panning with Smooth Momentum + Tap Detection
     let isDragging = false;
     let dragMoved = false;
     let lastX = 0, lastY = 0;
@@ -532,6 +536,8 @@
       dragMoved = false;
       lastX = e.clientX;
       lastY = e.clientY;
+      velRA = 0;
+      velDec = 0;
     });
 
     window.addEventListener("pointermove", (e) => {
@@ -543,16 +549,25 @@
       lastY = e.clientY;
 
       const scale = (Math.min(width, height) / 95) * zoom;
-      targetRA = wrapRA(targetRA - dx / scale);
-      targetDec = Math.max(-85, Math.min(85, targetDec + dy / scale));
+      const stepRA = -dx / scale;
+      const stepDec = dy / scale;
+
+      targetRA = wrapRA(targetRA + stepRA);
+      targetDec = Math.max(-85, Math.min(85, targetDec + stepDec));
       viewRA = targetRA;
       viewDec = targetDec;
+
+      // Blend velocity so flicks coast smoothly without jitter
+      velRA = velRA * 0.45 + stepRA * 0.55;
+      velDec = velDec * 0.45 + stepDec * 0.55;
     });
 
     window.addEventListener("pointerup", (e) => {
       if (!isDragging) return;
       isDragging = false;
       if (!dragMoved) {
+        velRA = 0;
+        velDec = 0;
         handleTap(e.clientX, e.clientY);
       }
     });
@@ -588,6 +603,8 @@
           if (perm !== "granted") return;
         } catch { return; }
       }
+      velRA = 0;
+      velDec = 0;
       gyroEnabled = true;
       gyroBtn.textContent = "AR On";
       statusToast.textContent = "Tilt phone to look around the sky";
@@ -605,7 +622,6 @@
       const r = isSel ? 9 : 6.5;
 
       if (style === "deep") {
-        // Soft nebula / deep-space halo
         const halo = ctx.createRadialGradient(p.x, p.y, 1, p.x, p.y, r * 3.8);
         halo.addColorStop(0, color);
         halo.addColorStop(0.55, "rgba(138, 180, 248, 0.22)");
@@ -626,7 +642,6 @@
         ctx.arc(p.x, p.y, r * 0.42, 0, Math.PI * 2);
         ctx.fill();
       } else if (style === "star") {
-        // Crisp 4-point star flare
         const glow = ctx.createRadialGradient(p.x, p.y, 1, p.x, p.y, r * 3.2);
         glow.addColorStop(0, color);
         glow.addColorStop(1, "rgba(0, 0, 0, 0)");
@@ -650,7 +665,6 @@
         ctx.arc(p.x, p.y, r * 0.55, 0, Math.PI * 2);
         ctx.fill();
       } else {
-        // Planetary / moon disc with subtle tilted ring accent
         const glow = ctx.createRadialGradient(p.x, p.y, 1, p.x, p.y, r * 2.8);
         glow.addColorStop(0, color);
         glow.addColorStop(1, "rgba(0, 0, 0, 0)");
@@ -690,9 +704,17 @@
     }
 
     function render(time) {
+      // Coast with gentle friction when not actively dragging
+      if (!isDragging && (Math.abs(velRA) > 0.002 || Math.abs(velDec) > 0.002)) {
+        targetRA = wrapRA(targetRA + velRA);
+        targetDec = Math.max(-85, Math.min(85, targetDec + velDec));
+        velRA *= 0.92;
+        velDec *= 0.92;
+      }
+
       const dRA = shortestDeltaRA(viewRA, targetRA);
-      viewRA = wrapRA(viewRA + dRA * 0.12);
-      viewDec += (targetDec - viewDec) * 0.12;
+      viewRA = wrapRA(viewRA + dRA * 0.16);
+      viewDec += (targetDec - viewDec) * 0.16;
       zoom += (targetZoom - zoom) * 0.14;
 
       ctx.clearRect(0, 0, width, height);
