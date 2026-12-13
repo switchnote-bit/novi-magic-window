@@ -1,1 +1,56 @@
-
+[
+  {
+    "id": "sirius",
+    "name": "Sirius (Alpha CMa)",
+    "category": "Star",
+    "ra": 101.29,
+    "dec": -16.72,
+    "mag": -1.46,
+    "note": "Brightest star in the night sky in Canis Major."
+  },
+  {
+    "id": "canopus",
+    "name": "Canopus (Alpha Car)",
+    "category": "Star",
+    "ra": 95.99,
+    "dec": -52.70,
+    "mag": -0.72,
+    "note": "Second-brightest star in the night sky in Carina."
+  },
+  {
+    "id": "vega",
+    "name": "Vega (Alpha Lyr)",
+    "category": "Star",
+    "ra": 279.23,
+    "dec": 38.78,
+    "mag": 0.03,
+    "note": "Anchor of the Summer Triangle in Lyra."
+  },
+  {
+    "id": "m31",
+    "name": "Andromeda Galaxy (M31)",
+    "category": "Galaxy",
+    "ra": 10.68,
+    "dec": 41.27,
+    "mag": 3.4,
+    "note": "Nearest major spiral galaxy to the Milky Way."
+  },
+  {
+    "id": "m45",
+    "name": "Pleiades (M45)",
+    "category": "Open Cluster",
+    "ra": 56.87,
+    "dec": 24.12,
+    "mag": 1.6,
+    "note": "Seven Sisters open star cluster in Taurus."
+  },
+  {
+    "id": "m1",
+    "name": "Crab Nebula (M1)",
+    "category": "Nebula",
+    "ra": 83.63,
+    "dec": 22.02,
+    "mag": 8.4,
+    "note": "Supernova remnant in Taurus."
+  }
+]
