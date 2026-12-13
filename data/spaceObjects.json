@@ -307,5 +307,83 @@
     "ra": 303.0,
     "dec": -22.5,
     "color": "#d8c3a5"
+  },
+]{
+    "id": "earth-moon",
+    "name": "The Moon (Luna)",
+    "category": "Moon",
+    "distanceLightTime": "~1.28 light-seconds from Earth",
+    "temperature": "120°C (250°F) in direct sunlight down to -130°C (-208°F) in shadow",
+    "rotationOrOrbit": "Tidally locked to Earth; orbits and rotates once every ~27.3 days",
+    "sizeComparison": "~27% of Earth's diameter (about the width of the continental US)",
+    "weirdFact": "The Moon is slowly drifting away from Earth at roughly 3.8 cm (1.5 inches) per year—about the speed your fingernails grow.",
+    "ra": 140.0,
+    "dec": 8.0,
+    "color": "#e5e9f0"
+  },
+  {
+    "id": "io",
+    "name": "Io (Moon of Jupiter)",
+    "category": "Volcanic Moon",
+    "distanceLightTime": "~33 to 53 light-minutes from Earth",
+    "temperature": "-130°C (-202°F) frozen sulfur plains, with lava lakes exceeding 1,600°C (2,900°F)",
+    "rotationOrOrbit": "Tidally locked to Jupiter; whips around in just ~1.77 Earth days",
+    "sizeComparison": "Slightly larger than Earth's Moon (~3,643 km across)",
+    "weirdFact": "Gravitational tug-of-war between Jupiter and neighboring moons squeezes Io's interior so hard that it has hundreds of active volcanoes blasting plumes hundreds of kilometers high.",
+    "ra": 116.5,
+    "dec": 20.8,
+    "color": "#ffd166"
+  },
+  {
+    "id": "pleiades",
+    "name": "Pleiades (Seven Sisters / M45)",
+    "category": "Open Star Cluster",
+    "distanceLightTime": "~444 light-years",
+    "temperature": "Hot blue B-type stars glowing at ~11,000 to 13,000 K",
+    "rotationOrOrbit": "Hundreds of young sibling stars drifting together through space",
+    "sizeComparison": "Cluster core spans ~17 light-years across; looks about 4x wider than the Full Moon in our sky",
+    "weirdFact": "Those blue reflection nebulae around the Pleiades aren't leftover birth clouds—the cluster happens to be plowing straight through an unrelated interstellar dust cloud right now.",
+    "ra": 56.75,
+    "dec": 24.12,
+    "color": "#89c2ff"
+  },
+  {
+    "id": "ring-nebula",
+    "name": "Ring Nebula (M57)",
+    "category": "Planetary Nebula",
+    "distanceLightTime": "~2,300 light-years",
+    "temperature": "Central white dwarf core blazes at ~120,000 K",
+    "rotationOrOrbit": "Glowing gas shell expanding outward at ~20–30 km/s",
+    "sizeComparison": "~1.3 light-years across—over 1,000 times wider than our Solar System",
+    "weirdFact": "Despite the name 'planetary nebula,' it has nothing to do with planets—it is the glowing outer layers shed by a dying Sun-like star.",
+    "ra": 283.4,
+    "dec": 33.03,
+    "color": "#64dfdf"
+  },
+  {
+    "id": "pillars-of-creation",
+    "name": "Eagle Nebula / Pillars of Creation (M16)",
+    "category": "Star-Forming Nebula",
+    "distanceLightTime": "~6,500 to 7,000 light-years",
+    "temperature": "Cold ~10–20 K dense gas pillars sculpted by fierce ultraviolet starlight",
+    "rotationOrOrbit": "Towering columns of molecular hydrogen and dust slowly eroding as baby stars ignite inside",
+    "sizeComparison": "The tallest pillar alone stretches roughly 4 to 5 light-years long—longer than the distance from our Sun to Proxima Centauri",
+    "weirdFact": "Because M16 is ~6,500 light-years away, we are seeing the Pillars of Creation as they looked around the time the first cities were emerging on Earth.",
+    "ra": 274.7,
+    "dec": -13.81,
+    "color": "#f4a261"
+  },
+  {
+    "id": "vela-pulsar",
+    "name": "Vela Pulsar",
+    "category": "Neutron Star / Pulsar",
+    "distanceLightTime": "~936 light-years",
+    "temperature": "Surface exceeds ~600,000+ K",
+    "rotationOrOrbit": "Spins ~11.2 times every single second—like a cosmic lighthouse beam",
+    "sizeComparison": "~20 km (12 miles) wide—small enough to fit inside a single city, yet packing more mass than our Sun",
+    "weirdFact": "Every second, this city-sized collapsed star core completes over 11 full rotations, sweeping beams of radiation across space like an ultra-fast lighthouse.",
+    "ra": 128.84,
+    "dec": -45.18,
+    "color": "#c77dff"
   }
 ]
