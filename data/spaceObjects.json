@@ -76,5 +76,82 @@
     "ra": 88.79,
     "dec": 7.41,
     "color": "#ff6b4a"
+  },{
+    "id": "sombrero-galaxy",
+    "name": "Sombrero Galaxy (M104)",
+    "category": "Galaxy",
+    "distanceLightTime": "~29.3 million light-years",
+    "temperature": "10 K to 10,000,000+ K across dust lanes and hot gas",
+    "rotationOrOrbit": "Supermassive black hole (~1 billion solar masses) anchors its bright core",
+    "sizeComparison": "~50,000 light-years across—roughly half the Milky Way's width",
+    "weirdFact": "Its glowing white bulge and dark, sharp dust ring make it look like a cosmic sombrero hat—and it hosts roughly 2,000 globular star clusters (the Milky Way has around 150–200).",
+    "ra": 190.0,
+    "dec": -11.62,
+    "color": "#f6d38b"
+  },
+  {
+    "id": "whirlpool-galaxy",
+    "name": "Whirlpool Galaxy (M51)",
+    "category": "Spiral Galaxy",
+    "distanceLightTime": "~23–31 million light-years",
+    "temperature": "Tens of thousands of K in active star-forming regions",
+    "rotationOrOrbit": "Tidal dance with companion galaxy NGC 5195",
+    "sizeComparison": "~76,000 light-years across",
+    "weirdFact": "Its sweeping spiral arms are lit up by bright young blue stars and pink star-forming nurseries triggered by gravitational tugs from its smaller neighbor.",
+    "ra": 202.47,
+    "dec": 47.2,
+    "color": "#7cc6fe"
+  },
+  {
+    "id": "sirius",
+    "name": "Sirius (The Dog Star)",
+    "category": "Binary Star System",
+    "distanceLightTime": "8.6 light-years",
+    "temperature": "9,940 K (Sirius A surface)",
+    "rotationOrOrbit": "Sirius A and tiny white dwarf Sirius B orbit each other every ~50 years",
+    "sizeComparison": "Sirius A is ~1.7x the Sun's diameter; Sirius B is Earth-sized yet packs about a full Sun's worth of mass",
+    "weirdFact": "It is the brightest star in Earth's night sky—and its tiny companion Sirius B is so dense a single teaspoon of its matter would weigh around 5 tons on Earth.",
+    "ra": 101.29,
+    "dec": -16.72,
+    "color": "#cde4ff"
+  },
+  {
+    "id": "saturn",
+    "name": "Saturn",
+    "category": "Planet",
+    "distanceLightTime": "67 to 88 light-minutes from Earth",
+    "temperature": "-178°C (-288°F) average cloud-top level",
+    "rotationOrOrbit": "Spins in ~10 hours 33 minutes; takes ~29.5 Earth years to orbit the Sun",
+    "sizeComparison": "~9.5x wider than Earth; ~760 Earths could fit inside by volume",
+    "weirdFact": "Saturn's average density is lower than liquid water (~0.687 g/cm³)—and its iconic rings span up to ~282,000 km wide while often being only tens of meters thick.",
+    "ra": 335.0,
+    "dec": -12.0,
+    "color": "#f2cf7e"
+  },
+  {
+    "id": "europa",
+    "name": "Europa (Moon of Jupiter)",
+    "category": "Icy Moon",
+    "distanceLightTime": "~33 to 53 light-minutes from Earth",
+    "temperature": "-160°C (-260°F) at the equator, down to -220°C (-360°F) at the poles",
+    "rotationOrOrbit": "Tidally locked to Jupiter; orbits in ~3.55 Earth days",
+    "sizeComparison": "Slightly smaller than Earth's Moon (~90% of its diameter)",
+    "weirdFact": "Beneath its cracked icy shell sits a global saltwater ocean that may hold more than twice as much water as all of Earth's oceans combined.",
+    "ra": 118.0,
+    "dec": 19.5,
+    "color": "#d8ecff"
+  },
+  {
+    "id": "mars",
+    "name": "Mars",
+    "category": "Planet",
+    "distanceLightTime": "3 to 22 light-minutes from Earth",
+    "temperature": "-63°C (-81°F) average, swinging from ~20°C (70°F) near the equator at noon down to -140°C (-220°F) at poles",
+    "rotationOrOrbit": "Day length is 24 hours 37 minutes (almost like Earth!); 1 Mars year = 687 Earth days",
+    "sizeComparison": "About half of Earth's diameter (~53%)",
+    "weirdFact": "Mars hosts Olympus Mons—a shield volcano roughly 21.9 km (13.6 miles) high above datum, nearly 2.5 times the height of Mount Everest above sea level.",
+    "ra": 155.0,
+    "dec": 12.0,
+    "color": "#ff7b54"
   }
 ]
