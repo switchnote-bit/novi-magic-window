@@ -1,0 +1,80 @@
+[
+  {
+    "id": "orion-nebula",
+    "name": "Orion Nebula (M42)",
+    "category": "Nebula",
+    "distanceLightTime": "1,344 light-years",
+    "temperature": "10,000 K (ionized gas core)",
+    "rotationOrOrbit": "Expanding stellar nursery ~24 light-years across",
+    "sizeComparison": "20,000+ times wider than our entire Solar System",
+    "weirdFact": "Visible to the naked eye as the fuzzy middle 'star' in Orion's sword, it is actively birthing hundreds of baby stars right now.",
+    "ra": 83.82,
+    "dec": -5.39,
+    "color": "#ff7eb6"
+  },
+  {
+    "id": "andromeda",
+    "name": "Andromeda Galaxy (M31)",
+    "category": "Galaxy",
+    "distanceLightTime": "2.537 million light-years",
+    "temperature": "Varies from 15 K dust clouds to 10,000,000 K core gas",
+    "rotationOrOrbit": "Spins at ~225 km/s; racing toward the Milky Way at 110 km/s",
+    "sizeComparison": "220,000 light-years wide—roughly 2x the diameter of our Milky Way",
+    "weirdFact": "The farthest thing you can see with your naked eyes. When the light hitting your eyes left Andromeda, early humans were just starting to use stone tools.",
+    "ra": 10.68,
+    "dec": 41.27,
+    "color": "#9ec5ff"
+  },
+  {
+    "id": "venus",
+    "name": "Venus",
+    "category": "Planet",
+    "distanceLightTime": "2.2 to 14.5 light-minutes from Earth",
+    "temperature": "465°C (869°F) — hotter than Mercury",
+    "rotationOrOrbit": "1 Venus day = 243 Earth days (longer than its 225-day year!)",
+    "sizeComparison": "95% of Earth's diameter—almost an exact twin in size",
+    "weirdFact": "Venus spins backward compared to most planets, so the Sun rises in the west and sets in the east.",
+    "ra": 45.0,
+    "dec": 16.5,
+    "color": "#ffd27d"
+  },
+  {
+    "id": "jupiter",
+    "name": "Jupiter",
+    "category": "Planet",
+    "distanceLightTime": "33 to 53 light-minutes from Earth",
+    "temperature": "-110°C (-166°F) at cloud tops",
+    "rotationOrOrbit": "Fastest spin in the Solar System: 1 day = 9 hours 55 minutes",
+    "sizeComparison": "11 Earths wide; over 1,300 Earths could fit inside its volume",
+    "weirdFact": "Jupiter's Great Red Spot is a raging storm wider than Earth that has been howling for centuries.",
+    "ra": 115.0,
+    "dec": 21.0,
+    "color": "#f4a261"
+  },
+  {
+    "id": "titan",
+    "name": "Titan (Moon of Saturn)",
+    "category": "Moon",
+    "distanceLightTime": "~80 light-minutes from Earth",
+    "temperature": "-179°C (-290°F)",
+    "rotationOrOrbit": "Tidally locked; 1 Titan day = 15.9 Earth days",
+    "sizeComparison": "50% wider than Earth's Moon—bigger than the planet Mercury",
+    "weirdFact": "The only moon with a dense atmosphere and liquid lakes—except its rivers and rain are liquid methane and ethane instead of water.",
+    "ra": 340.0,
+    "dec": -8.0,
+    "color": "#e9c46a"
+  },
+  {
+    "id": "betelgeuse",
+    "name": "Betelgeuse",
+    "category": "Red Supergiant Star",
+    "distanceLightTime": "~548 light-years",
+    "temperature": "3,500 K (cool red-orange glow compared to our 5,778 K Sun)",
+    "rotationOrOrbit": "Takes ~30 Earth years to complete one sluggish rotation",
+    "sizeComparison": "700+ times wider than the Sun—if placed in our Solar System, it would engulf Mars",
+    "weirdFact": "Near the end of its life, Betelgeuse will explode as a supernova bright enough to be seen during the daytime on Earth.",
+    "ra": 88.79,
+    "dec": 7.41,
+    "color": "#ff6b4a"
+  }
+]
