@@ -230,5 +230,83 @@
     "ra": 258.0,
     "dec": 12.0,
     "color": "#a8dadc"
+  },{
+    "id": "mercury",
+    "name": "Mercury",
+    "category": "Planet",
+    "distanceLightTime": "~4.3 to 12.3 light-minutes from Earth",
+    "temperature": "430°C (800°F) on the sunlit side down to -180°C (-290°F) at night",
+    "rotationOrOrbit": "Spins slowly every ~58.6 Earth days; orbits the Sun in just 88 Earth days",
+    "sizeComparison": "~38% of Earth's diameter—only a bit larger than Earth's Moon",
+    "weirdFact": "Because Mercury spins slowly while zipping around the Sun, a single solar day from sunrise to sunrise on Mercury lasts about 176 Earth days—twice as long as its year.",
+    "ra": 25.0,
+    "dec": 11.5,
+    "color": "#b8c0cc"
+  },
+  {
+    "id": "uranus",
+    "name": "Uranus",
+    "category": "Ice Giant Planet",
+    "distanceLightTime": "~2.6 to 2.9 light-hours from Earth",
+    "temperature": "-224°C (-371°F) — coldest planetary atmosphere in the Solar System",
+    "rotationOrOrbit": "Spins on its side (~97.8° axial tilt); 1 Uranus year = ~84 Earth years",
+    "sizeComparison": "~4x wider than Earth; ~63 Earths could fit inside by volume",
+    "weirdFact": "Uranus practically rolls around the Sun on its side—giving each pole about 42 straight years of sunlight followed by 42 years of darkness.",
+    "ra": 35.0,
+    "dec": 14.0,
+    "color": "#7be3f6"
+  },
+  {
+    "id": "neptune",
+    "name": "Neptune",
+    "category": "Ice Giant Planet",
+    "distanceLightTime": "~4.0 to 4.3 light-hours from Earth",
+    "temperature": "-214°C (-353°F) average cloud-top level",
+    "rotationOrOrbit": "Spins in ~16 hours 6 minutes; 1 Neptune year = ~165 Earth years",
+    "sizeComparison": "~3.9x wider than Earth; ~57 Earths could fit inside by volume",
+    "weirdFact": "Neptune has supersonic winds whipping past 2,000 km/h (over 1,200 mph)—the fastest sustained winds of any planet in our Solar System.",
+    "ra": 358.0,
+    "dec": -2.0,
+    "color": "#4f7cff"
+  },
+  {
+    "id": "vega",
+    "name": "Vega",
+    "category": "Star",
+    "distanceLightTime": "~25 light-years",
+    "temperature": "~9,600 K surface temperature (hotter and bluer-white than our Sun)",
+    "rotationOrOrbit": "Spins rapidly—completing a rotation in ~12.5 hours (bulging noticeably at its equator)",
+    "sizeComparison": "~2.4x to 2.8x wider than our Sun",
+    "weirdFact": "Around 12,000 years ago Vega was Earth's North Star, and thanks to Earth's slow axial wobble, it will be our North Star again in roughly 13,700 years.",
+    "ra": 279.23,
+    "dec": 38.78,
+    "color": "#a9d6ff"
+  },
+  {
+    "id": "rigel",
+    "name": "Rigel",
+    "category": "Blue Supergiant Star",
+    "distanceLightTime": "~860 light-years",
+    "temperature": "~12,100 K surface temperature",
+    "rotationOrOrbit": "Massive short-lived supergiant burning through fuel rapidly in Orion",
+    "sizeComparison": "~78x wider than our Sun and tens of thousands of times more luminous",
+    "weirdFact": "Even though Rigel sits roughly 860 light-years away, it shines so intensely that it usually outshines Betelgeuse as the brightest star in Orion.",
+    "ra": 78.63,
+    "dec": -8.2,
+    "color": "#7cb8ff"
+  },
+  {
+    "id": "pluto",
+    "name": "Pluto",
+    "category": "Dwarf Planet",
+    "distanceLightTime": "~4.1 to 6.8 light-hours from Earth",
+    "temperature": "-229°C (-375°F) average surface temperature",
+    "rotationOrOrbit": "Retrograde/tilted spin (~6.4 Earth days); 1 Pluto year = ~248 Earth years",
+    "sizeComparison": "~2,377 km across—about two-thirds the width of Earth's Moon",
+    "weirdFact": "Pluto has a giant bright heart-shaped glacier of nitrogen and methane ice called Tombaugh Regio—and its five moons include Charon, which is half Pluto's size.",
+    "ra": 303.0,
+    "dec": -22.5,
+    "color": "#d8c3a5"
   }
+]
 ]
