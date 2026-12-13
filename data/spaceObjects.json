@@ -153,5 +153,82 @@
     "ra": 155.0,
     "dec": 12.0,
     "color": "#ff7b54"
+  },{
+    "id": "pinwheel-galaxy",
+    "name": "Pinwheel Galaxy (M101)",
+    "category": "Spiral Galaxy",
+    "distanceLightTime": "~21 million light-years",
+    "temperature": "10 K in cold molecular clouds up to millions of K in hot gas",
+    "rotationOrOrbit": "Grand-design spiral disk rotating over hundreds of millions of years",
+    "sizeComparison": "~170,000 light-years across—roughly 70% wider than the Milky Way",
+    "weirdFact": "It packs an estimated trillion stars—roughly two to five times as many stars as the Milky Way—spread across huge, bright star-forming spiral arms.",
+    "ra": 210.8,
+    "dec": 54.35,
+    "color": "#8ecae6"
+  },
+  {
+    "id": "crab-nebula",
+    "name": "Crab Nebula (M1)",
+    "category": "Supernova Remnant & Pulsar",
+    "distanceLightTime": "~6,500 light-years",
+    "temperature": "Crab pulsar spins at ~30 times per second in a high-energy core",
+    "rotationOrOrbit": "Expanding shockwave filaments moving outward at ~1,500 km/s",
+    "sizeComparison": "~11 light-years across—hundreds of times wider than Neptune's orbit",
+    "weirdFact": "It is the leftover wreckage of a star that exploded in 1054 AD—bright enough back then to be spotted in daylight—with a spinning neutron star heart pulsing about 30 times every second.",
+    "ra": 83.63,
+    "dec": 22.01,
+    "color": "#ff9f68"
+  },
+  {
+    "id": "ganymede",
+    "name": "Ganymede (Moon of Jupiter)",
+    "category": "Moon",
+    "distanceLightTime": "~33 to 53 light-minutes from Earth",
+    "temperature": "-163°C (-261°F) average surface temperature",
+    "rotationOrOrbit": "Tidally locked to Jupiter; completes one orbit in ~7.15 Earth days",
+    "sizeComparison": "~5,268 km across—the largest moon in the Solar System, wider than Mercury",
+    "weirdFact": "Ganymede is bigger than the planet Mercury and is the only known moon to generate its own magnetic field—giving it auroras of its own.",
+    "ra": 120.5,
+    "dec": 20.2,
+    "color": "#c8b6a6"
+  },
+  {
+    "id": "enceladus",
+    "name": "Enceladus (Moon of Saturn)",
+    "category": "Icy Moon",
+    "distanceLightTime": "~67 to 88 light-minutes from Earth",
+    "temperature": "-198°C (-324°F) average surface temperature",
+    "rotationOrOrbit": "Tidally locked to Saturn; orbits in ~1.37 Earth days",
+    "sizeComparison": "~504 km across—roughly one-seventh the diameter of Earth's Moon",
+    "weirdFact": "Giant geysers near its south pole blast plumes of water ice, salt, and organic molecules into space—helping feed Saturn's outer E ring.",
+    "ra": 333.5,
+    "dec": -11.2,
+    "color": "#e0fbfc"
+  },
+  {
+    "id": "sagittarius-a-star",
+    "name": "Sagittarius A* (Galactic Center)",
+    "category": "Supermassive Black Hole",
+    "distanceLightTime": "~26,670 light-years",
+    "temperature": "Accretion environment reaches billions of degrees in energetic flares",
+    "rotationOrOrbit": "Nearby S-stars whip around it at thousands of km/s",
+    "sizeComparison": "~4.3 million solar masses packed inside an event horizon ~24 million km wide (smaller than Mercury's orbit around the Sun)",
+    "weirdFact": "The supermassive black hole at the heart of our Milky Way weighs over 4 million times as much as our Sun, yet its event horizon is compact enough to fit inside Mercury's orbit.",
+    "ra": 266.42,
+    "dec": -29.01,
+    "color": "#ffb703"
+  },
+  {
+    "id": "voyager-1-horizon",
+    "name": "Voyager 1 Deep-Space Marker",
+    "category": "Interstellar Milestone",
+    "distanceLightTime": "~23+ light-hours from Earth",
+    "temperature": "Deep interstellar space (~2.7 K cosmic background / cold outer void)",
+    "rotationOrOrbit": "Escaping the Solar System at ~17 km/s (~38,000 mph)",
+    "sizeComparison": "A spacecraft roughly the size of a compact car traveling billions of kilometers past the planets",
+    "weirdFact": "Even moving at ~38,000 mph, a radio signal or beam of light from Voyager 1 takes nearly a full day to reach Earth—and it still wouldn't reach Proxima Centauri for over 4 years at light speed.",
+    "ra": 258.0,
+    "dec": 12.0,
+    "color": "#a8dadc"
   }
 ]
