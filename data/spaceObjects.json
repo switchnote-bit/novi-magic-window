@@ -153,7 +153,8 @@
     "ra": 155.0,
     "dec": 12.0,
     "color": "#ff7b54"
-  },{
+  },
+  {
     "id": "pinwheel-galaxy",
     "name": "Pinwheel Galaxy (M101)",
     "category": "Spiral Galaxy",
@@ -230,7 +231,8 @@
     "ra": 258.0,
     "dec": 12.0,
     "color": "#a8dadc"
-  },{
+  },
+  {
     "id": "mercury",
     "name": "Mercury",
     "category": "Planet",
@@ -308,7 +310,7 @@
     "dec": -22.5,
     "color": "#d8c3a5"
   },
-]{
+  {
     "id": "earth-moon",
     "name": "The Moon (Luna)",
     "category": "Moon",
