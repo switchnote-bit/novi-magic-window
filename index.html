@@ -881,21 +881,24 @@ milkyWayImg.src = "./assets/milkyway-pano.jpg"; // update path to your image
       ctx.clearRect(0, 0, width, height);
 
       
-// 1. 360° Panoramic Milky Way background (with seamless wrap)
+// 1. 360° Panoramic Milky Way background (seamless multi-tile wrap)
 if (milkyWayLoaded && milkyWayImg.width > 0) {
   const scale = (Math.min(width, height) / 95) * zoom;
   const drawW = 360 * scale;
   const drawH = 180 * scale;
 
   const topY = height / 2 - (90 - viewDec) * scale;
-  const centerOffsetX = (viewRA / 360) * drawW;
+  const wrappedRA = ((viewRA % 360) + 360) % 360;
+  const baseX = width / 2 - (wrappedRA / 360) * drawW;
+
+  const firstTile = Math.floor((0 - baseX) / drawW) - 1;
+  const lastTile = Math.ceil((width - baseX) / drawW) + 1;
 
   ctx.save();
   ctx.globalAlpha = 0.85;
 
-  for (let tile = -1; tile <= 1; tile++) {
-    const drawX = width / 2 - centerOffsetX + tile * drawW;
-    if (drawX + drawW < 0 || drawX > width) continue;
+  for (let tile = firstTile; tile <= lastTile; tile++) {
+    const drawX = baseX + tile * drawW;
     ctx.drawImage(milkyWayImg, drawX, topY, drawW, drawH);
   }
 
