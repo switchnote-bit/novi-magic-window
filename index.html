@@ -845,4 +845,157 @@
         ctx.strokeStyle = color; ctx.lineWidth = 1.4;
         ctx.beginPath();
         ctx.moveTo(p.x - ray, p.y); ctx.lineTo(p.x + ray, p.y);
-        ctx.moveTo(p.x, p.y - ray); ctx.lineTo(p.x, p
+        ctx.moveTo(p.x, p.y - ray); ctx.lineTo(p.x, p.y + ray);
+    ctx.stroke();
+
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath(); ctx.arc(p.x, p.y, r * 0.55, 0, Math.PI * 2); ctx.fill();
+  } else {
+    const glow = ctx.createRadialGradient(p.x, p.y, 1, p.x, p.y, r * 2.8);
+    glow.addColorStop(0, color); glow.addColorStop(1, "rgba(0, 0, 0, 0)");
+    ctx.fillStyle = glow;
+    ctx.beginPath(); ctx.arc(p.x, p.y, r * 2.8, 0, Math.PI * 2); ctx.fill();
+
+    ctx.fillStyle = color;
+    ctx.beginPath(); ctx.arc(p.x, p.y, r * 0.85, 0, Math.PI * 2); ctx.fill();
+
+    ctx.save();
+    ctx.translate(p.x, p.y); ctx.rotate(-0.35);
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.55)"; ctx.lineWidth = 1.1;
+    ctx.beginPath(); ctx.ellipse(0, 0, r * 1.55, r * 0.45, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.restore();
+  }
+
+  if (isSel) {
+    ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(p.x, p.y, r + 6 + pulse * 3, 0, Math.PI * 2); ctx.stroke();
+  }
+
+  const starTag = favorites.has(obj.id) ? "★ " : "";
+  ctx.font = isSel ? "700 13px sans-serif" : "600 11.5px sans-serif";
+  ctx.fillStyle = isSel ? "#ffffff" : "rgba(238, 244, 255, 0.9)";
+  ctx.fillText(`${starTag}${obj.name}`, p.x + r + 8, p.y + 4);
+}
+
+function render(time) {
+  if (!isDragging && (Math.abs(velRA) > 0.002 || Math.abs(velDec) > 0.002)) {
+    targetRA = wrapRA(targetRA + velRA);
+    targetDec = Math.max(-85, Math.min(85, targetDec + velDec));
+    velRA *= 0.92; velDec *= 0.92;
+  }
+
+  const dRA = shortestDeltaRA(viewRA, targetRA);
+  viewRA = wrapRA(viewRA + dRA * 0.16);
+  viewDec += (targetDec - viewDec) * 0.16;
+  zoom += (targetZoom - zoom) * 0.14;
+
+  const bortle = getEffectiveBortle();
+  const lpRatio = (bortle - 1) / 8;
+
+  ctx.clearRect(0, 0, width, height);
+
+  if (lpRatio > 0.05) {
+    ctx.fillStyle = `rgba(28, 38, 66, ${lpRatio * 0.35})`;
+    ctx.fillRect(0, 0, width, height);
+  }
+
+  if (milkyWayLoaded && milkyWayImg.width > 0) {
+    const scale = (Math.min(width, height) / 95) * zoom;
+    const drawW = 360 * scale;
+    const drawH = 180 * scale;
+    const topY = height / 2 - (90 - viewDec) * scale;
+    const wrappedRA = wrapRA(viewRA - getLSTOffsetDeg());
+    const baseX = width / 2 - (wrappedRA / 360) * drawW;
+    const firstTile = Math.floor((0 - baseX) / drawW) - 1;
+    const lastTile = Math.ceil((width - baseX) / drawW) + 1;
+
+    ctx.save();
+    ctx.globalAlpha = Math.max(0.18, 0.9 - lpRatio * 0.65);
+    for (let tile = firstTile; tile <= lastTile; tile++) {
+      ctx.drawImage(milkyWayImg, baseX + tile * drawW, topY, drawW, drawH);
+    }
+
+    const fadeH = Math.min(drawH * 0.18, 110 * zoom);
+    const topFade = ctx.createLinearGradient(0, topY, 0, topY + fadeH);
+    topFade.addColorStop(0, "rgba(4, 7, 17, 1)");
+    topFade.addColorStop(1, "rgba(4, 7, 17, 0)");
+    ctx.fillStyle = topFade;
+    ctx.fillRect(0, topY, width, fadeH);
+
+    const botFade = ctx.createLinearGradient(0, topY + drawH - fadeH, 0, topY + drawH);
+    botFade.addColorStop(0, "rgba(4, 7, 17, 0)");
+    botFade.addColorStop(1, "rgba(4, 7, 17, 1)");
+    ctx.fillStyle = botFade;
+    ctx.fillRect(0, topY + drawH - fadeH, width, fadeH);
+    ctx.restore();
+  }
+
+  ctx.strokeStyle = "rgba(138, 180, 248, 0.06)";
+  ctx.lineWidth = 1;
+  for (let dec = -60; dec <= 60; dec += 30) {
+    const p = project(viewRA, dec);
+    ctx.beginPath(); ctx.moveTo(0, p.y); ctx.lineTo(width, p.y); ctx.stroke();
+  }
+  for (let ra = 0; ra < 360; ra += 30) {
+    const p = project(ra, viewDec);
+    ctx.beginPath(); ctx.moveTo(p.x, 0); ctx.lineTo(p.x, height); ctx.stroke();
+  }
+
+  const magCutoff = 7.0 - lpRatio * 4.5;
+  for (const s of bgStars) {
+    if (s.mag > magCutoff) continue;
+    const p = project(s.ra, s.dec);
+    if (p.x < -12 || p.x > width + 12 || p.y < -12 || p.y > height + 12) continue;
+    const twinkle = 0.75 + 0.25 * Math.sin(time * s.speed + s.phase);
+    const alpha = Math.max(0.05, Math.min(0.95, s.a * twinkle * (1 - lpRatio * 0.45)));
+    ctx.fillStyle = `rgba(${s.tint}, ${alpha})`;
+    ctx.beginPath(); ctx.arc(p.x, p.y, s.r, 0, Math.PI * 2); ctx.fill();
+  }
+
+  const visibleObjs = getFilteredObjects();
+  const pulse = 0.5 + 0.5 * Math.sin(time * 0.004);
+  for (const obj of visibleObjs) {
+    const p = project(obj.ra, obj.dec);
+    if (p.x < -70 || p.x > width + 70 || p.y < -70 || p.y > height + 70) continue;
+    drawMarker(obj, p, obj.id === selectedId, pulse);
+  }
+
+  requestAnimationFrame(render);
+}
+
+const enterSkyBtn = document.getElementById("enterSkyBtn");
+const splashScreen = document.getElementById("splashScreen");
+if (enterSkyBtn && splashScreen) {
+  enterSkyBtn.addEventListener("click", () => {
+    try { playNoviJingle(); } catch (err) { console.warn(err); }
+    splashScreen.classList.add("hidden");
+    setTimeout(() => { splashScreen.style.display = "none"; }, 850);
+  });
+}
+
+loadCatalog();
+requestAnimationFrame(render);
+
+function playNoviJingle() {
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (!AudioCtx) return;
+  const audioCtx = new AudioCtx();
+  const now = audioCtx.currentTime;
+  const notes = [293.66, 440.00, 659.25, 739.99];
+  notes.forEach((freq, i) => {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = i % 2 === 0 ? "sine" : "triangle";
+    osc.frequency.setValueAtTime(freq, now + i * 0.11);
+    gain.gain.setValueAtTime(0.0001, now + i * 0.11);
+    gain.gain.exponentialRampToValueAtTime(0.08, now + i * 0.11 + 0.05);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.11 + 1.35);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now + i * 0.11);
+    osc.stop(now + i * 0.11 + 1.4);
+  });
+}
+</script>
+</body>
+</html>
