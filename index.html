@@ -50,8 +50,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       pointer-events: auto;
+      flex-wrap: wrap;
     }
     .brand-pill {
       background: var(--panel);
@@ -69,7 +70,8 @@
       flex: 1;
       display: flex;
       gap: 6px;
-      max-width: 460px;
+      min-width: 220px;
+      max-width: 520px;
       margin-left: auto;
     }
     select, button {
@@ -78,8 +80,8 @@
       border: 1px solid var(--border);
       backdrop-filter: blur(10px);
       border-radius: 999px;
-      padding: 8px 12px;
-      font-size: 13px;
+      padding: 8px 11px;
+      font-size: 12.5px;
       outline: none;
     }
     select {
@@ -122,14 +124,15 @@
       font-weight: 700;
     }
 
-    /* Tour Bar (Prev / Next) */
+    /* Tour Bar (Prev / Next / Bortle) */
     .tour-bar {
       position: fixed;
       left: 12px;
-      top: 98px;
+      top: 104px;
       display: flex;
       gap: 6px;
       z-index: 10;
+      align-items: center;
     }
     .tour-btn {
       padding: 6px 11px;
@@ -241,7 +244,7 @@
     }
     .status-toast {
       position: fixed;
-      top: 98px;
+      top: 104px;
       right: 12px;
       background: rgba(10, 16, 34, 0.9);
       border: 1px solid var(--border);
@@ -251,155 +254,136 @@
       color: var(--muted);
       z-index: 9;
       pointer-events: none;
+      max-width: 55vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .splash-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: radial-gradient(circle at center, #0e1836 0%, #050814 75%, #02040a 100%);
-  transition: opacity 0.8s ease, transform 0.8s ease;
-}
-
-.splash-overlay.hidden {
-  opacity: 0;
-  transform: scale(1.06);
-  pointer-events: none;
-}
-
-.splash-content {
-  text-align: center;
-  padding: 24px;
-  animation: splashFadeUp 0.9s ease-out both;
-}
-
-.orbit-logo {
-  position: relative;
-  width: 110px;
-  height: 110px;
-  margin: 0 auto 22px;
-}
-
-.logo-core {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 22px;
-  height: 22px;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  background: radial-gradient(circle, #ffffff 0%, #7dd3fc 55%, #2563eb 100%);
-  box-shadow: 0 0 22px #60a5fa, 0 0 44px rgba(96, 165, 250, 0.45);
-}
-
-.orbit-ring {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  border: 1px solid rgba(147, 197, 253, 0.35);
-}
-
-.ring-inner {
-  inset: 18px;
-  border-color: rgba(125, 211, 252, 0.55);
-  border-top-color: #ffffff;
-  animation: spinOrbit 4.5s linear infinite;
-}
-
-.ring-outer {
-  border-left-color: #93c5fd;
-  animation: spinOrbitReverse 9s linear infinite;
-}
-
-.orbit-planet {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 8px;
-  height: 8px;
-  margin: -4px;
-  border-radius: 50%;
-  background: #fde68a;
-  box-shadow: 0 0 10px #fcd34d;
-  animation: planetOrbit 4.5s linear infinite;
-}
-
-.splash-title {
-  margin: 0;
-  font-size: 28px;
-  letter-spacing: 0.24em;
-  font-weight: 700;
-  color: #f8fafc;
-}
-
-.splash-title span {
-  color: #38bdf8;
-}
-
-.splash-sub {
-  margin: 8px 0 26px;
-  font-size: 13px;
-  letter-spacing: 0.08em;
-  color: #94a3b8;
-}
-
-.splash-btn {
-  padding: 12px 30px;
-  border-radius: 999px;
-  border: 1px solid rgba(125, 211, 252, 0.5);
-  background: rgba(56, 189, 248, 0.16);
-  color: #e0f2fe;
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  cursor: pointer;
-  box-shadow: 0 0 20px rgba(56, 189, 248, 0.25);
-  transition: transform 0.2s ease, background 0.2s ease;
-}
-
-.splash-btn:active {
-  transform: scale(0.96);
-  background: rgba(56, 189, 248, 0.3);
-}
-
-@keyframes spinOrbit {
-  to { transform: rotate(360deg); }
-}
-
-@keyframes spinOrbitReverse {
-  to { transform: rotate(-360deg); }
-}
-
-@keyframes planetOrbit {
-  from { transform: rotate(0deg) translateX(37px); }
-  to   { transform: rotate(360deg) translateX(37px); }
-}
-
-@keyframes splashFadeUp {
-  from { opacity: 0; transform: translateY(14px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, #0e1836 0%, #050814 75%, #02040a 100%);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .splash-overlay.hidden {
+      opacity: 0;
+      transform: scale(1.06);
+      pointer-events: none;
+    }
+    .splash-content {
+      text-align: center;
+      padding: 24px;
+      animation: splashFadeUp 0.9s ease-out both;
+    }
+    .orbit-logo {
+      position: relative;
+      width: 110px;
+      height: 110px;
+      margin: 0 auto 22px;
+    }
+    .logo-core {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 22px;
+      height: 22px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffffff 0%, #7dd3fc 55%, #2563eb 100%);
+      box-shadow: 0 0 22px #60a5fa, 0 0 44px rgba(96, 165, 250, 0.45);
+    }
+    .orbit-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1px solid rgba(147, 197, 253, 0.35);
+    }
+    .ring-inner {
+      inset: 18px;
+      border-color: rgba(125, 211, 252, 0.55);
+      border-top-color: #ffffff;
+      animation: spinOrbit 4.5s linear infinite;
+    }
+    .ring-outer {
+      border-left-color: #93c5fd;
+      animation: spinOrbitReverse 9s linear infinite;
+    }
+    .orbit-planet {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 8px;
+      height: 8px;
+      margin: -4px;
+      border-radius: 50%;
+      background: #fde68a;
+      box-shadow: 0 0 10px #fcd34d;
+      animation: planetOrbit 4.5s linear infinite;
+    }
+    .splash-title {
+      margin: 0;
+      font-size: 28px;
+      letter-spacing: 0.24em;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+    .splash-title span { color: #38bdf8; }
+    .splash-sub {
+      margin: 8px 0 26px;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      color: #94a3b8;
+    }
+    .splash-btn {
+      padding: 12px 30px;
+      border-radius: 999px;
+      border: 1px solid rgba(125, 211, 252, 0.5);
+      background: rgba(56, 189, 248, 0.16);
+      color: #e0f2fe;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.25);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .splash-btn:active {
+      transform: scale(0.96);
+      background: rgba(56, 189, 248, 0.3);
+    }
+    @keyframes spinOrbit { to { transform: rotate(360deg); } }
+    @keyframes spinOrbitReverse { to { transform: rotate(-360deg); } }
+    @keyframes planetOrbit {
+      from { transform: rotate(0deg) translateX(37px); }
+      to   { transform: rotate(360deg) translateX(37px); }
+    }
+    @keyframes splashFadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
   </style>
 </head>
 <body>
   <div id="splashScreen" class="splash-overlay">
-  <div class="splash-content">
-    <div class="orbit-logo">
-      <div class="orbit-ring ring-outer"></div>
-      <div class="orbit-ring ring-inner"></div>
-      <div class="orbit-planet"></div>
-      <div class="logo-core"></div>
+    <div class="splash-content">
+      <div class="orbit-logo">
+        <div class="orbit-ring ring-outer"></div>
+        <div class="orbit-ring ring-inner"></div>
+        <div class="orbit-planet"></div>
+        <div class="logo-core"></div>
+      </div>
+      <h1 class="splash-title">NOVI <span>·</span> SKY</h1>
+      <p class="splash-sub">360° Interactive Celestial Atlas</p>
+      <button id="enterSkyBtn" class="splash-btn">Launch Sky</button>
     </div>
-    <h1 class="splash-title">NOVI <span>·</span> SKY</h1>
-    <p class="splash-sub">360° Interactive Celestial Atlas</p>
-    <button id="enterSkyBtn" class="splash-btn">Launch Sky</button>
   </div>
-</div>
-  
+
   <canvas id="skyCanvas"></canvas>
 
   <div class="hud-top">
@@ -409,6 +393,7 @@
         <select id="jumpSelect" aria-label="Jump to space object">
           <option value="">Jump to object...</option>
         </select>
+        <button id="locBtn" type="button" title="Use GPS location">GPS</button>
         <button id="gyroBtn" type="button">AR Tilt</button>
       </div>
     </div>
@@ -419,12 +404,21 @@
       <button class="chip" data-filter="worlds" type="button">Planets & Moons</button>
       <button class="chip" data-filter="stars" type="button">Stars & Clusters</button>
       <button class="chip" data-filter="deep" type="button">Nebulae & Deep Space</button>
+      <button class="chip" id="lpToggleBtn" type="button">LP Filter: Sim</button>
+      <button class="chip" id="lstToggleBtn" type="button">Time Shift: Off</button>
     </div>
   </div>
 
   <div class="tour-bar">
     <button class="tour-btn" id="prevBtn" type="button">◀ Prev</button>
     <button class="tour-btn" id="nextBtn" type="button">Next ▶</button>
+    <select id="bortleSelect" aria-label="Bortle light pollution class" style="width:auto;padding:5px 10px;font-size:12px;">
+      <option value="1">Bortle 1 (Dark)</option>
+      <option value="3">Bortle 3 (Rural)</option>
+      <option value="5" selected>Bortle 5 (Suburban)</option>
+      <option value="7">Bortle 7 (Urban)</option>
+      <option value="9">Bortle 9 (City)</option>
+    </select>
   </div>
 
   <div class="status-toast" id="statusToast">Loading catalog...</div>
@@ -462,46 +456,83 @@
     const infoCard = document.getElementById("infoCard");
     const statusToast = document.getElementById("statusToast");
     const favBtn = document.getElementById("favBtn");
+    const bortleSelect = document.getElementById("bortleSelect");
+    const lpToggleBtn = document.getElementById("lpToggleBtn");
+    const lstToggleBtn = document.getElementById("lstToggleBtn");
+    const locBtn = document.getElementById("locBtn");
 
     const STORAGE_KEY = "novi_favorites_v1";
+    const ENV_KEY = "novi_env_v1";
     let favorites = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+
+    let observer = {
+      lat: 29.51,
+      lon: -98.31,
+      bortle: 5,
+      removeLightPollution: false,
+      useTimeShift: false
+    };
+    try {
+      const savedEnv = JSON.parse(localStorage.getItem(ENV_KEY) || "null");
+      if (savedEnv) observer = { ...observer, ...savedEnv };
+    } catch {}
+    bortleSelect.value = String(observer.bortle);
 
     let width = 0, height = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
     let spaceObjects = [];
     let activeFilter = "all";
     let selectedId = null;
 
-    let viewRA = 140;
-    let viewDec = 10;
-    let targetRA = 140;
-    let targetDec = 10;
-    let velRA = 0;
-    let velDec = 0;
-    let zoom = 1.0;
-    let targetZoom = 1.0;
-    
-    const starTints = [
-  "225, 238, 255",
-  "255, 240, 210",
-  "195, 218, 255",
-  "255, 224, 195"
-];
+    let viewRA = 140, viewDec = 10, targetRA = 140, targetDec = 10;
+    let velRA = 0, velDec = 0;
+    let zoom = 1.0, targetZoom = 1.0;
 
-const bgStars = Array.from({ length: 650 }, () => ({
-  ra: Math.random() * 360,
-  dec: (Math.random() * 170) - 85,
-  r: Math.random() * 1.4 + 0.3,
-  a: Math.random() * 0.65 + 0.2,
-  tint: starTints[Math.floor(Math.random() * starTints.length)],
-  speed: Math.random() * 0.004 + 0.001,
-  phase: Math.random() * Math.PI * 2
-}));
+    const starTints = [
+      "225, 238, 255",
+      "255, 240, 210",
+      "195, 218, 255",
+      "255, 224, 195"
+    ];
+
+    const bgStars = Array.from({ length: 650 }, () => ({
+      ra: Math.random() * 360,
+      dec: (Math.random() * 170) - 85,
+      r: Math.random() * 1.4 + 0.3,
+      a: Math.random() * 0.65 + 0.2,
+      mag: Math.random() * 6 + 0.5,
+      tint: starTints[Math.floor(Math.random() * starTints.length)],
+      speed: Math.random() * 0.004 + 0.001,
+      phase: Math.random() * Math.PI * 2
+    }));
 
     const milkyWayImg = new Image();
-let milkyWayLoaded = false;
-milkyWayImg.onload = () => { milkyWayLoaded = true; };
-milkyWayImg.src = "./milkyway-pano.jpg?v=2";// update path to your image
+    let milkyWayLoaded = false;
+    milkyWayImg.onload = () => { milkyWayLoaded = true; };
+    milkyWayImg.src = "./milkyway-pano.jpg?v=2";
 
+    function saveEnv() {
+      localStorage.setItem(ENV_KEY, JSON.stringify(observer));
+    }
+
+    function syncEnvButtons() {
+      lpToggleBtn.classList.toggle("active", observer.removeLightPollution);
+      lpToggleBtn.textContent = observer.removeLightPollution ? "LP Filter: Removed" : "LP Filter: Sim";
+      lstToggleBtn.classList.toggle("active", observer.useTimeShift);
+      lstToggleBtn.textContent = observer.useTimeShift ? "Time Shift: On" : "Time Shift: Off";
+    }
+    syncEnvButtons();
+
+    function getLSTOffsetDeg() {
+      if (!observer.useTimeShift) return 0;
+      const now = new Date();
+      const hoursUTC = now.getUTCHours() + now.getUTCMinutes() / 60 + now.getUTCSeconds() / 3600;
+      const lstHours = (hoursUTC * 1.0027379 + observer.lon / 15 + 24) % 24;
+      return (lstHours / 24) * 360;
+    }
+
+    function getEffectiveBortle() {
+      return observer.removeLightPollution ? 1 : observer.bortle;
+    }
 
     function resize() {
       width = window.innerWidth;
@@ -521,15 +552,9 @@ milkyWayImg.src = "./milkyway-pano.jpg?v=2";// update path to your image
       const cat = (obj.category || "").toLowerCase();
       if (activeFilter === "all") return true;
       if (activeFilter === "favorites") return favorites.has(obj.id);
-      if (activeFilter === "worlds") {
-        return cat.includes("planet") || cat.includes("moon");
-      }
-      if (activeFilter === "stars") {
-        return cat.includes("star") || cat.includes("cluster") || cat.includes("pulsar");
-      }
-      if (activeFilter === "deep") {
-        return cat.includes("galaxy") || cat.includes("nebula") || cat.includes("black hole") || cat.includes("interstellar");
-      }
+      if (activeFilter === "worlds") return cat.includes("planet") || cat.includes("moon");
+      if (activeFilter === "stars") return cat.includes("star") || cat.includes("cluster") || cat.includes("pulsar");
+      if (activeFilter === "deep") return cat.includes("galaxy") || cat.includes("nebula") || cat.includes("black hole") || cat.includes("interstellar");
       return true;
     }
 
@@ -557,7 +582,8 @@ milkyWayImg.src = "./milkyway-pano.jpg?v=2";// update path to your image
 
     function project(ra, dec) {
       const scale = (Math.min(width, height) / 95) * zoom;
-      const dRA = shortestDeltaRA(viewRA, ra);
+      const shiftedRA = wrapRA(ra + getLSTOffsetDeg());
+      const dRA = shortestDeltaRA(viewRA, shiftedRA);
       const dDec = dec - viewDec;
       return {
         x: width / 2 + dRA * scale,
@@ -571,7 +597,7 @@ milkyWayImg.src = "./milkyway-pano.jpg?v=2";// update path to your image
         if (!res.ok) throw new Error("Could not load catalog");
         spaceObjects = await res.json();
         refreshUI();
-        statusToast.textContent = `${spaceObjects.length} objects ready`;
+        statusToast.textContent = `${spaceObjects.length} objects · Bortle ${getEffectiveBortle()}`;
       } catch (err) {
         statusToast.textContent = "Waiting for hosted catalog";
         console.error(err);
@@ -608,9 +634,8 @@ milkyWayImg.src = "./milkyway-pano.jpg?v=2";// update path to your image
     function focusObject(obj) {
       if (!obj) return;
       selectedId = obj.id;
-      velRA = 0;
-      velDec = 0;
-      targetRA = obj.ra;
+      velRA = 0; velDec = 0;
+      targetRA = wrapRA(obj.ra + getLSTOffsetDeg());
       targetDec = obj.dec;
       if (targetZoom < 1.25) targetZoom = 1.45;
 
@@ -630,22 +655,61 @@ milkyWayImg.src = "./milkyway-pano.jpg?v=2";// update path to your image
       const list = getFilteredObjects();
       if (!list.length) return;
       const idx = list.findIndex(o => o.id === selectedId);
-      let nextIdx = 0;
-      if (idx === -1) {
-        nextIdx = direction >= 0 ? 0 : list.length - 1;
-      } else {
-        nextIdx = (idx + direction + list.length) % list.length;
-      }
+      const nextIdx = idx === -1 ? (direction >= 0 ? 0 : list.length - 1) : (idx + direction + list.length) % list.length;
       focusObject(list[nextIdx]);
     }
 
     document.getElementById("prevBtn").addEventListener("click", () => stepTarget(-1));
     document.getElementById("nextBtn").addEventListener("click", () => stepTarget(1));
 
+    bortleSelect.addEventListener("change", (e) => {
+      observer.bortle = Number(e.target.value) || 5;
+      observer.removeLightPollution = false;
+      syncEnvButtons();
+      saveEnv();
+      statusToast.textContent = `Simulated Bortle ${observer.bortle}`;
+    });
+
+    lpToggleBtn.addEventListener("click", () => {
+      observer.removeLightPollution = !observer.removeLightPollution;
+      syncEnvButtons();
+      saveEnv();
+      statusToast.textContent = observer.removeLightPollution
+        ? "Light pollution removed (Bortle 1)"
+        : `Light pollution sim (Bortle ${observer.bortle})`;
+    });
+
+    lstToggleBtn.addEventListener("click", () => {
+      observer.useTimeShift = !observer.useTimeShift;
+      syncEnvButtons();
+      saveEnv();
+      statusToast.textContent = observer.useTimeShift ? "Local Sidereal Time shift enabled" : "Catalog RA frame active";
+    });
+
+    locBtn.addEventListener("click", () => {
+      if (!navigator.geolocation) {
+        statusToast.textContent = "GPS unavailable on this device";
+        return;
+      }
+      statusToast.textContent = "Requesting GPS...";
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          observer.lat = Number(pos.coords.latitude.toFixed(2));
+          observer.lon = Number(pos.coords.longitude.toFixed(2));
+          saveEnv();
+          statusToast.textContent = `GPS: ${observer.lat}°, ${observer.lon}°`;
+        },
+        () => {
+          statusToast.textContent = `Using fallback ${observer.lat}°, ${observer.lon}°`;
+        },
+        { enableHighAccuracy: false, timeout: 8000 }
+      );
+    });
+
     document.getElementById("chipsBar").addEventListener("click", (e) => {
       const btn = e.target.closest(".chip");
-      if (!btn) return;
-      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      if (!btn || btn === lpToggleBtn || btn === lstToggleBtn) return;
+      document.querySelectorAll(".chips-bar .chip[data-filter]").forEach(c => c.classList.remove("active"));
       btn.classList.add("active");
       activeFilter = btn.dataset.filter;
       populateDropdown();
@@ -657,11 +721,8 @@ milkyWayImg.src = "./milkyway-pano.jpg?v=2";// update path to your image
 
     favBtn.addEventListener("click", () => {
       if (!selectedId) return;
-      if (favorites.has(selectedId)) {
-        favorites.delete(selectedId);
-      } else {
-        favorites.add(selectedId);
-      }
+      if (favorites.has(selectedId)) favorites.delete(selectedId);
+      else favorites.add(selectedId);
       saveFavorites();
       refreshUI();
     });
@@ -677,37 +738,24 @@ milkyWayImg.src = "./milkyway-pano.jpg?v=2";// update path to your image
       jumpSelect.value = "";
     });
 
-    document.getElementById("zoomInBtn").addEventListener("click", () => {
-      targetZoom = Math.min(3.2, targetZoom + 0.35);
-    });
-    document.getElementById("zoomOutBtn").addEventListener("click", () => {
-      targetZoom = Math.max(0.6, targetZoom - 0.35);
-    });
-    document.getElementById("resetBtn").addEventListener("click", () => {
-      targetZoom = 1.0;
-    });
+    document.getElementById("zoomInBtn").addEventListener("click", () => { targetZoom = Math.min(3.2, targetZoom + 0.35); });
+    document.getElementById("zoomOutBtn").addEventListener("click", () => { targetZoom = Math.max(0.6, targetZoom - 0.35); });
+    document.getElementById("resetBtn").addEventListener("click", () => { targetZoom = 1.0; });
 
     // Touch / Mouse Drag Panning with Smooth Momentum + Tap Detection
-    let isDragging = false;
-    let dragMoved = false;
-    let lastX = 0, lastY = 0;
+    let isDragging = false, dragMoved = false, lastX = 0, lastY = 0;
 
     canvas.addEventListener("pointerdown", (e) => {
-      isDragging = true;
-      dragMoved = false;
-      lastX = e.clientX;
-      lastY = e.clientY;
-      velRA = 0;
-      velDec = 0;
+      isDragging = true; dragMoved = false;
+      lastX = e.clientX; lastY = e.clientY;
+      velRA = 0; velDec = 0;
     });
 
     window.addEventListener("pointermove", (e) => {
       if (!isDragging) return;
-      const dx = e.clientX - lastX;
-      const dy = e.clientY - lastY;
+      const dx = e.clientX - lastX, dy = e.clientY - lastY;
       if (Math.abs(dx) > 4 || Math.abs(dy) > 4) dragMoved = true;
-      lastX = e.clientX;
-      lastY = e.clientY;
+      lastX = e.clientX; lastY = e.clientY;
 
       const scale = (Math.min(width, height) / 95) * zoom;
       const stepRA = -dx / scale;
@@ -715,10 +763,8 @@ milkyWayImg.src = "./milkyway-pano.jpg?v=2";// update path to your image
 
       targetRA = wrapRA(targetRA + stepRA);
       targetDec = Math.max(-85, Math.min(85, targetDec + stepDec));
-      viewRA = targetRA;
-      viewDec = targetDec;
+      viewRA = targetRA; viewDec = targetDec;
 
-      // Blend velocity so flicks coast smoothly without jitter
       velRA = velRA * 0.45 + stepRA * 0.55;
       velDec = velDec * 0.45 + stepDec * 0.55;
     });
@@ -727,23 +773,18 @@ milkyWayImg.src = "./milkyway-pano.jpg?v=2";// update path to your image
       if (!isDragging) return;
       isDragging = false;
       if (!dragMoved) {
-        velRA = 0;
-        velDec = 0;
+        velRA = 0; velDec = 0;
         handleTap(e.clientX, e.clientY);
       }
     });
 
     function handleTap(tapX, tapY) {
       const visibleObjs = getFilteredObjects();
-      let closest = null;
-      let minDist = 36;
+      let closest = null, minDist = 36;
       for (const obj of visibleObjs) {
         const pos = project(obj.ra, obj.dec);
         const d = Math.hypot(pos.x - tapX, pos.y - tapY);
-        if (d < minDist) {
-          minDist = d;
-          closest = obj;
-        }
+        if (d < minDist) { minDist = d; closest = obj; }
       }
       if (closest) focusObject(closest);
     }
@@ -764,8 +805,7 @@ milkyWayImg.src = "./milkyway-pano.jpg?v=2";// update path to your image
           if (perm !== "granted") return;
         } catch { return; }
       }
-      velRA = 0;
-      velDec = 0;
+      velRA = 0; velDec = 0;
       gyroEnabled = true;
       gyroBtn.textContent = "AR On";
       statusToast.textContent = "Tilt phone to look around the sky";
@@ -788,208 +828,21 @@ milkyWayImg.src = "./milkyway-pano.jpg?v=2";// update path to your image
         halo.addColorStop(0.55, "rgba(138, 180, 248, 0.22)");
         halo.addColorStop(1, "rgba(0, 0, 0, 0)");
         ctx.fillStyle = halo;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, r * 3.8, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(p.x, p.y, r * 3.8, 0, Math.PI * 2); ctx.fill();
 
-        ctx.strokeStyle = color;
-        ctx.lineWidth = 1.2;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, r * 1.35, 0, Math.PI * 2);
-        ctx.stroke();
+        ctx.strokeStyle = color; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.arc(p.x, p.y, r * 1.35, 0, Math.PI * 2); ctx.stroke();
 
         ctx.fillStyle = "#ffffff";
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, r * 0.42, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(p.x, p.y, r * 0.42, 0, Math.PI * 2); ctx.fill();
       } else if (style === "star") {
         const glow = ctx.createRadialGradient(p.x, p.y, 1, p.x, p.y, r * 3.2);
-        glow.addColorStop(0, color);
-        glow.addColorStop(1, "rgba(0, 0, 0, 0)");
+        glow.addColorStop(0, color); glow.addColorStop(1, "rgba(0, 0, 0, 0)");
         ctx.fillStyle = glow;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, r * 3.2, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(p.x, p.y, r * 3.2, 0, Math.PI * 2); ctx.fill();
 
         const ray = r * 2.1;
-        ctx.strokeStyle = color;
-        ctx.lineWidth = 1.4;
+        ctx.strokeStyle = color; ctx.lineWidth = 1.4;
         ctx.beginPath();
-        ctx.moveTo(p.x - ray, p.y);
-        ctx.lineTo(p.x + ray, p.y);
-        ctx.moveTo(p.x, p.y - ray);
-        ctx.lineTo(p.x, p.y + ray);
-        ctx.stroke();
-
-        ctx.fillStyle = "#ffffff";
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, r * 0.55, 0, Math.PI * 2);
-        ctx.fill();
-      } else {
-        const glow = ctx.createRadialGradient(p.x, p.y, 1, p.x, p.y, r * 2.8);
-        glow.addColorStop(0, color);
-        glow.addColorStop(1, "rgba(0, 0, 0, 0)");
-        ctx.fillStyle = glow;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, r * 2.8, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = color;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, r * 0.85, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        ctx.rotate(-0.35);
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.55)";
-        ctx.lineWidth = 1.1;
-        ctx.beginPath();
-        ctx.ellipse(0, 0, r * 1.55, r * 0.45, 0, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.restore();
-      }
-
-      if (isSel) {
-        ctx.strokeStyle = "#ffffff";
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, r + 6 + pulse * 3, 0, Math.PI * 2);
-        ctx.stroke();
-      }
-
-      const starTag = favorites.has(obj.id) ? "★ " : "";
-      ctx.font = isSel ? "700 13px sans-serif" : "600 11.5px sans-serif";
-      ctx.fillStyle = isSel ? "#ffffff" : "rgba(238, 244, 255, 0.9)";
-      ctx.fillText(`${starTag}${obj.name}`, p.x + r + 8, p.y + 4);
-    }
-
-    function render(time) {
-      // Coast with gentle friction when not actively dragging
-      if (!isDragging && (Math.abs(velRA) > 0.002 || Math.abs(velDec) > 0.002)) {
-        targetRA = wrapRA(targetRA + velRA);
-        targetDec = Math.max(-85, Math.min(85, targetDec + velDec));
-        velRA *= 0.92;
-        velDec *= 0.92;
-      }
-
-      const dRA = shortestDeltaRA(viewRA, targetRA);
-      viewRA = wrapRA(viewRA + dRA * 0.16);
-      viewDec += (targetDec - viewDec) * 0.16;
-      zoom += (targetZoom - zoom) * 0.14;
-
-      ctx.clearRect(0, 0, width, height);
-
-      
-// 1. 360° Panoramic Milky Way background (seamless multi-tile wrap)
-if (milkyWayLoaded && milkyWayImg.width > 0) {
-  const scale = (Math.min(width, height) / 95) * zoom;
-  const drawW = 360 * scale;
-  const drawH = 180 * scale;
-
-  const topY = height / 2 - (90 - viewDec) * scale;
-  const wrappedRA = ((viewRA % 360) + 360) % 360;
-  const baseX = width / 2 - (wrappedRA / 360) * drawW;
-
-  const firstTile = Math.floor((0 - baseX) / drawW) - 1;
-  const lastTile = Math.ceil((width - baseX) / drawW) + 1;
-
-  ctx.save();
-  ctx.globalAlpha = 0.85;
-
-  for (let tile = firstTile; tile <= lastTile; tile++) {
-    const drawX = baseX + tile * drawW;
-    ctx.drawImage(milkyWayImg, drawX, topY, drawW, drawH);
-  }
-
-  ctx.restore();
-}
-
-
-// 2. Subtle 360° RA & Dec grid lines
-ctx.strokeStyle = "rgba(138, 180, 248, 0.06)";
-ctx.lineWidth = 1;
-for (let dec = -60; dec <= 60; dec += 30) {
-  const p = project(viewRA, dec);
-  ctx.beginPath();
-  ctx.moveTo(0, p.y);
-  ctx.lineTo(width, p.y);
-  ctx.stroke();
-}
-for (let ra = 0; ra < 360; ra += 30) {
-  const p = project(ra, viewDec);
-  ctx.beginPath();
-  ctx.moveTo(p.x, 0);
-  ctx.lineTo(p.x, height);
-  ctx.stroke();
-}
-
-// 3. Twinkling 360° starfield
-for (const s of bgStars) {
-  const p = project(s.ra, s.dec);
-  if (p.x < -12 || p.x > width + 12 || p.y < -12 || p.y > height + 12) continue;
-  const twinkle = 0.75 + 0.25 * Math.sin(time * s.speed + s.phase);
-  const alpha = Math.max(0.05, Math.min(0.95, s.a * twinkle));
-  ctx.fillStyle = `rgba(${s.tint}, ${alpha})`;
-  ctx.beginPath();
-  ctx.arc(p.x, p.y, s.r, 0, Math.PI * 2);
-  ctx.fill();
-}
-      const visibleObjs = getFilteredObjects();
-      const pulse = 0.5 + 0.5 * Math.sin(time * 0.004);
-      for (const obj of visibleObjs) {
-        const p = project(obj.ra, obj.dec);
-        if (p.x < -70 || p.x > width + 70 || p.y < -70 || p.y > height + 70) continue;
-        drawMarker(obj, p, obj.id === selectedId, pulse);
-      }
-
-      requestAnimationFrame(render);
-    }
-
-const enterSkyBtn = document.getElementById("enterSkyBtn");
-const splashScreen = document.getElementById("splashScreen");
-
-if (enterSkyBtn && splashScreen) {
-  enterSkyBtn.addEventListener("click", () => {
-    playNoviJingle();
-    splashScreen.classList.add("hidden");
-    setTimeout(() => {
-      splashScreen.style.display = "none";
-    }, 850);
-  });
-}
-    
-    loadCatalog();
-    requestAnimationFrame(render);
-
-    function playNoviJingle() {
-  const AudioCtx = window.AudioContext || window.webkitAudioContext;
-  if (!AudioCtx) return;
-
-  const ctx = new AudioCtx();
-  const now = ctx.currentTime;
-  const notes = [293.66, 440.00, 659.25, 739.99]; // D4, A4, E5, F#5
-
-  notes.forEach((freq, i) => {
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-
-    osc.type = i % 2 === 0 ? "sine" : "triangle";
-    osc.frequency.setValueAtTime(freq, now + i * 0.11);
-
-    gain.gain.setValueAtTime(0.0001, now + i * 0.11);
-    gain.gain.exponentialRampToValueAtTime(0.08, now + i * 0.11 + 0.05);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.11 + 1.35);
-
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-
-    osc.start(now + i * 0.11);
-    osc.stop(now + i * 0.11 + 1.4);
-  });
-}
-
-
-  </script>
-</body>
-</html>
+        ctx.moveTo(p.x - ray, p.y); ctx.lineTo(p.x + ray, p.y);
+        ctx.moveTo(p.x, p.y - ray); ctx.lineTo(p.x, p
